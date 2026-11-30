@@ -91,7 +91,7 @@ Legenda stato:
 | Servizio | Stato | Note |
 |---|---|---|
 | web-app.service | ATTIVO | porta 5000 |
-| controllo-remoto.service | ATTIVO | server.py, PID 1045 |
+| controllo-remoto.service | SUPERATO (disabilitato) | server.py, codice archiviato |
 
 ---
 
@@ -120,7 +120,7 @@ Legenda stato:
 |---|---|---|
 | .git/ | Storia Git | ATTIVO |
 | Kronos/ | Repo esterno per kronos_agent | ATTIVO |
-| controllo_remoto/ | Server controllo remoto | ATTIVO |
+| controllo_remoto/ | Server controllo remoto | SUPERATO (archiviato) |
 | docs/ | Documenti + archivio | ATTIVO |
 | signals/ | Segnali per signal_observer | ATTIVO |
 

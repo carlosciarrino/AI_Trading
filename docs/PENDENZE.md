@@ -423,12 +423,17 @@ fondo, in sezione "Chiuse".
 - Azione: RISOLTA 2026-10-22. EA scrive ea_params.json con MaxOrders.
   Orchestratore legge da lì. Modifica da MT4, nessun codice.
 
-### [P050] controllo_remoto: funzione da definire
-- Data: 2026-10-22
+### [P050] controllo_remoto: funzione da definire — SUPERATO / CHIUSO
+- Data: 2026-10-22 (chiuso 2026-11-30)
 - Priorita': media
 - Contesto: servizio controllo-remoto attivo (PID 1045, 3 giorni) ma non
   documentato in CONTESTO.md. Cosa fa? Come si usa?
-- Azione: leggere controllo_remoto/server.py e documentare.
+- Esito: SUPERATO. Funzione (helper Flask :5001 /ferma /riavvia /stato) sostituita
+  da strumenti gia' disponibili (tmux, web_app.py, dashboard). Servizio disabilitato
+  (systemctl --user disable --now). Codice archiviato in
+  Progetti/archivi/ControlloRemoto_archive_20261130 (SHA-256 verificato).
+- Riattivazione: possibile solo dopo revisione e hardening sicurezza (bind 127.0.0.1,
+  token, POST). Vedi INCARICO_07_14.
 
 ### [P051] 2 ordini aperti (test MaxOrders)
 - Data: 2026-10-22
