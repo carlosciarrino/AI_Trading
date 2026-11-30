@@ -1,42 +1,42 @@
-# SCOUT ARXIV (aggiornato 2026-11-29T14:47:35.737379)
+# SCOUT ARXIV (aggiornato 2026-11-30T07:20:02.199183)
 
-### Focus Only on What's Important: Training-Free Focus Maps for Frozen Vision Transformers in Long-Video Object Segmentation
-- **Link**: http://arxiv.org/abs/2611.34863v1
-- **Abstract**: Vision transformers are strong but costly image encoders for video object segmentation. Training-free token merging cuts compute uniformly across the frame, including on tracked objects. We give a fro...
+### Learning Privately from Graphs: Privacy Amplification via Structured Subsampling
+- **Link**: http://arxiv.org/abs/2611.37840v1
+- **Abstract**: Privacy-preserving machine learning on graphs is characterized by a unique privacy-utility trade-off: to make accurate predictions, models must aggregate information across neighborhoods of multiple n...
 
-### LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?
-- **Link**: http://arxiv.org/abs/2611.34821v1
-- **Abstract**: Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gain...
+### Conformal Cache: Reliable Proxy-Discrepancy Caching for Fast Generative Inference
+- **Link**: http://arxiv.org/abs/2611.37574v1
+- **Abstract**: While diffusion and flow-based generative models have achieved impressive performance in high-fidelity image and video synthesis, this capability comes at the cost of substantial inference overhead du...
 
-### LiDAR Intensity Reconstruction with Limited Real Data: An Architecture Benchmark under Fixed-Epoch Training
-- **Link**: http://arxiv.org/abs/2611.34724v1
-- **Abstract**: Physics-derived simulation can supplement scarce real-world LiDAR intensity measurements, but its effectiveness depends on the learning architecture and the amount of real training data available. We ...
+### Don't Model the Price, Model the Investors: Price Forecasting through Agent Role Learning with On-Policy Distillation
+- **Link**: http://arxiv.org/abs/2611.37390v1
+- **Abstract**: To date, there is limited theoretical justification to show that there exists any reliable way to reason over market information to forecast asset prices. In this work, we propose a new paradigm by fo...
 
-### Robust Recourse under Causal Graph Ambiguity
-- **Link**: http://arxiv.org/abs/2611.34723v1
-- **Abstract**: Causal algorithmic recourse recommends actions to reverse unfavorable decisions by modeling how interventions change an individual's features. Existing methods typically assume one causal graph that d...
+### CAUSE: Context-Anchored State Editing for Modality-Consistent Multimodal Unlearning
+- **Link**: http://arxiv.org/abs/2611.37104v1
+- **Abstract**: Multimodal large language models (MLLMs) can disclose memorized factual associations through both visual evidence and textual query information. Achieving modality-consistent forgetting remains a fund...
 
-### Hetero-Associative Visuomotor Memory: Soft Recall as a Base for Learned Residuals in Few-Demonstration Imitation
-- **Link**: http://arxiv.org/abs/2611.34014v1
-- **Abstract**: Retrieve-and-correct policies typically refine the nearest retrieved demonstration chunk, the   readout that works best when executed directly. We study what a demonstration memory should   supply to ...
+### Phase-Aware Monte Carlo Tree Search with LLM-Guided Proposal for Multi-Objective Physical Design Tuning
+- **Link**: http://arxiv.org/abs/2611.37032v1
+- **Abstract**: Physical design tuning must search a large parameter space under a limited budget of expensive full-flow executions. The task is hard because design decisions are phase-coupled, failures may surface o...
 
-### RefMix: Expanding Endpoint Proposals for Diversity-Preserving Reward Fine-Tuning
-- **Link**: http://arxiv.org/abs/2611.33957v1
-- **Abstract**: Online forward matching aligns flow-based generative models by repeatedly generating, rewarding, and fitting model-produced endpoints. However, this behavior creates an on-policy feedback loop: as hig...
+### Language-Action Decoupling: Speech as a Weak Proxy for Action in LLM Hierarchies
+- **Link**: http://arxiv.org/abs/2611.36778v1
+- **Abstract**: LLM simulations of organizations are often read through their transcripts. We ask whether a manager agent's reviews reveal the consequences of its resource decisions. In a simulated trading firm run o...
 
-### InstructTTS-OPD: On-Policy Distillation for Multi-Objective Instruction-Following TTS
-- **Link**: http://arxiv.org/abs/2611.33937v1
-- **Abstract**: Instruction-following text-to-speech (Instruct-TTS) renders a target transcript in the manner described by a free-form natural-language instruction, and a good rendition must succeed on three fronts a...
+### Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation and the Bartleby Refusal
+- **Link**: http://arxiv.org/abs/2611.36690v1
+- **Abstract**: Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over...
 
-### Random Voronoi Networks
-- **Link**: http://arxiv.org/abs/2611.33875v1
-- **Abstract**: Nearest-neighbor methods are local, simple, and interpretable, but their non-parametric form makes them memory-intensive, expensive at inference, and difficult to integrate into differentiable neural ...
+### Transformer-Guided Short-Horizon Predictive Control for Multirotor Landing on Moving Offshore Decks: Computation and Terminal Feasibility
+- **Link**: http://arxiv.org/abs/2611.36447v1
+- **Abstract**: Landing a multirotor drone on a moving offshore deck requires tracking a moving target while respecting vehicle dynamics and actuator limits. This study evaluates model predictive control (MPC) implem...
 
-### Flipping the Coins: Training Physical Simulators through Hard Switches
-- **Link**: http://arxiv.org/abs/2611.33716v1
-- **Abstract**: Hybrid simulators embed learnable components such as neural networks in physical solvers and train them on reference trajectories. Many scientific solvers feature hard switches, such as a tripping pow...
+### Aligned, yet distinct: Shared--Private Factorization of Multimodal Representations with Formal Guarantees
+- **Link**: http://arxiv.org/abs/2611.36054v1
+- **Abstract**: Factorizing multimodal representations into shared and private (i.e., modality-specific) information requires capturing all and only cross-modal invariant information in the shared component, while pr...
 
-### Node Differential Privacy via Node-Stable Graph Projections
-- **Link**: http://arxiv.org/abs/2611.33672v1
-- **Abstract**: Node-differentially private algorithms enable learning on network-structured datasets in which records reflect interactions among individuals. They protect the privacy of each individual's information...
+### Simple Endpoint Reward Finetuning
+- **Link**: http://arxiv.org/abs/2611.36026v1
+- **Abstract**: Reward fine-tuning adapts pretrained diffusion and flow models to meet downstream objectives by optimizing a specified reward. Rewards are evaluated on generated samples, while fine-tuning must improv...
 
