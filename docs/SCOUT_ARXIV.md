@@ -1,4 +1,4 @@
-# SCOUT ARXIV (aggiornato 2026-12-01T07:20:02.281692)
+# SCOUT ARXIV (aggiornato 2026-12-01T16:46:40.934547)
 
 ### NoLBERT Calls It: What Managers Will Say, and When the Market Knows It
 - **Link**: http://arxiv.org/abs/2611.41813v1
