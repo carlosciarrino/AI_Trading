@@ -5962,3 +5962,15 @@
 {"timestamp": "2026-12-01T13:48:22.618484", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_26.3"}
 {"timestamp": "2026-12-01T13:53:22.744286", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_29.7"}
 {"timestamp": "2026-12-01T13:58:22.849840", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_29.7"}
+{"timestamp": "2026-12-01T14:03:22.958022", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_29.7"}
+{"timestamp": "2026-12-01T14:08:23.058053", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_26.3"}
+{"timestamp": "2026-12-01T14:13:23.181677", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_26.3"}
+{"timestamp": "2026-12-01T14:18:23.283574", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_26.3"}
+{"timestamp": "2026-12-01T14:23:23.393118", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_25.7"}
+{"timestamp": "2026-12-01T14:28:23.494465", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_25.7"}
+{"timestamp": "2026-12-01T14:33:23.598648", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_25.7"}
+{"timestamp": "2026-12-01T14:38:23.702563", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_28.0"}
+{"timestamp": "2026-12-01T14:43:23.806304", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_28.0"}
+{"timestamp": "2026-12-01T14:48:23.909687", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_28.0"}
+{"timestamp": "2026-12-01T14:53:24.013835", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_29.5"}
+{"timestamp": "2026-12-01T14:58:24.116814", "scores": {}, "weights": {}, "final_score": 0.0, "signal": "HOLD", "action_taken": "none", "ticket": null, "reason": "rsi_oversold_29.5"}
