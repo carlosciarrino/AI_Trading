@@ -1,0 +1,2 @@
+# SCOUT ARXIV (aggiornato 2026-12-02T07:20:01.742288)
+
