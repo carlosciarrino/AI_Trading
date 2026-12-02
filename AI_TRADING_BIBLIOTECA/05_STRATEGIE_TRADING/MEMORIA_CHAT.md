@@ -1,6 +1,6 @@
 # MEMORIA_CHAT.md
 
-**Versione:** 2.3
+**Versione:** 2.4
 **Data:** 2026-12-02
 **Destinatario:** ChatGPT e future conversazioni
 **Percorso:** `/home/carlo/Progetti/AI_Trading_DOCUMENTAZIONE/MEMORIA_CHAT.md`
@@ -50,6 +50,9 @@ Creata con incarico 08.36 in `/home/carlo/Progetti/AI_Trading_DOCUMENTAZIONE/`:
 | 08.38 | Completamento operativo DEMO (Fase A) | COMPLETATO (calculate_pnl, modalità DEMO simulata, risk_manager portabile; T1, T2, T3, T5, T6, T7, T8 superati) |
 | 08.39 | — | NON ESISTENTE (nessun incarico 08.39 prodotto) |
 | 08.40 | Completamento operativo DEMO (ciclo orchestrator, due mercati, simulazione storica) | IN CORSO (ciclo orchestrator verificato: senza opportunità → HOLD, opportunità → BUY simulato con ticket; due mercati EUR/USD e XAU/USD configurati; infrastruttura simulazione storica predisposta) |
+| 08.41 | Audit continuità conversazioni e ricostruzione 08.41 | NON VERIFICABILE (nessuna traccia documentale in nessun progetto; vedi VERIFICA_0841/RAPPORTO_VERIFICA_0841.md) |
+| 08.43 | Analisi documentale completa | COMPLETATO (analisi_documentale_0843/ con 7 file output) |
+| 08.44 | Audit continuità conversazioni e ricostruzione 08.41 | COMPLETATO (VERIFICA_0841/AUDIT_CONTINUITA_CONVERSAZIONI_0844.md, 103 righe; solo lettura, nessuna modifica) |
 
 ## Architettura attuale (candidata)
 
