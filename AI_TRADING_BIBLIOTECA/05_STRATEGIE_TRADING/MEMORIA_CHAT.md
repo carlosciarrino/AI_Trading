@@ -3,7 +3,7 @@
 **Versione:** 2.4
 **Data:** 2026-12-02
 **Destinatario:** ChatGPT e future conversazioni
-**Percorso:** `/home/carlo/Progetti/AI_Trading_DOCUMENTAZIONE/MEMORIA_CHAT.md`
+**Percorso:** `/home/carlo/Progetti/AI_Trading/AI_TRADING_BIBLIOTECA/05_STRATEGIE_TRADING/MEMORIA_CHAT.md`
 
 ## Obiettivo generale
 
@@ -166,6 +166,15 @@ La prima versione operativa è completata soltanto quando la catena MT4 DEMO è 
 | `web_app.py:544` `calculate_pnl()` non definita | Implementata `calculate_pnl(period)` che legge account/ordini da FILES_DIR | TESTATO CON SUCCESSO | T2: /api/pnl HTTP 200 JSON valido |
 | `risk_manager.py` path MT4 hardcoded | Sostituiti con `FILES_DIR` da env `AI_TRADING_FILES_DIR` | TESTATO CON SUCCESSO | T6: risk_manager legge file simulati |
 | Nessuna modalità DEMO simulata definita | Creati file simulati in `files/` + attivazione via `AI_TRADING_MODE=demo` | TESTATO CON SUCCESSO | T2, T3, T6 superati |
+
+## Incarichi recenti (08.45 – 08.48)
+
+| Incarico | Titolo | Stato | Riferimento |
+|----------|--------|-------|-------------|
+| 08.45 | Correzione stato 08.40 | COMPLETATO | VERIFICA_0841/CHIUSURA_0840_COMPLETAMENTO_OPERATIVO.md |
+| 08.46 | Allineamento MEMORIA_CHAT.md | COMPLETATO | MEMORIA_CHAT.md v2.3 e v2.4 |
+| 08.47 (P6-A) | Preparazione tecnica MT4 DEMO | COMPLETATO | RAPPORTO_0847_P6A_PREPARAZIONE_MT4_DEMO.md |
+| 08.48 | Analisi sicurezza e piano di correzione (anomalie A1-A7) | COMPLETATO | RAPPORTO_0848_ANALISI_SICUREZZA_PIANO_CORREZIONE.md |
 
 ## Informazioni superate (spostate in storia)
 
