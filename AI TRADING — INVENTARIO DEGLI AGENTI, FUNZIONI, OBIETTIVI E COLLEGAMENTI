@@ -1,0 +1,586 @@
+# AI TRADING — INVENTARIO DEGLI AGENTI, FUNZIONI, OBIETTIVI E COLLEGAMENTI
+
+## 1. SCOPO DEL DOCUMENTO
+
+Questo documento raccoglie l'inventario dei componenti del progetto AI Trading, descrive le loro funzioni, gli obiettivi per cui sono stati progettati e i collegamenti tra le diverse parti del sistema.
+
+L'obiettivo è disporre di una descrizione generale dell'architettura, utile per:
+- comprendere il ruolo di ogni agente;
+- conoscere le responsabilità dei componenti;
+- identificare chi produce informazioni e chi le utilizza;
+- verificare le comunicazioni tra agenti;
+- individuare componenti isolati o non collegati;
+- evitare duplicazioni di funzioni;
+- pianificare integrazioni e miglioramenti.
+
+**Nota sulla documentazione:** le funzioni riportate derivano dalle descrizioni disponibili nel progetto e dai rapporti precedenti. I collegamenti non esplicitamente documentati sono indicati come da verificare. La presenza di un agente nel registro non dimostra che sia operativo o che comunichi correttamente con gli altri.
+
+---
+
+# 2. ARCHITETTURA GENERALE
+
+AI Trading è progettato come sistema coordinato composto da più livelli.
+
+### Livello A — Coordinamento e supervisione
+- AI Workforce
+- Supervisor
+- Orchestrator
+
+### Livello B — Analisi del mercato e produzione delle informazioni
+- News Agent
+- Social Agent
+- Cycle Agent
+- Volume Agent
+- Technical Agent
+- Market Anomaly
+- Kronos Agent
+- NZT Agent
+- Scouting Agent
+- Scout GitHub
+- Scout HF
+- Scout Arxiv
+- Forecast Agent
+- News Sentiment
+- Social Scout
+
+### Livello C — Segnali, validazione ed esperienza
+- Trigger Engine
+- Signal Observer
+- Strategy Validator
+- Reflection Agent
+- Experience Agent
+- Event Risk
+
+### Livello D — Controllo, interfaccia e comunicazioni
+- Web App
+- Controllo Remoto
+- Report Agent
+- Bridge verso MT4
+- Risk Manager
+
+I livelli descrivono la suddivisione funzionale. Non costituiscono, da soli, una prova che tutte le comunicazioni siano già implementate.
+
+---
+
+# 3. INVENTARIO DEI 26 COMPONENTI REGISTRATI
+
+## 3.1 AI Workforce
+
+**Funzione:** gestione del lavoro degli agenti e coordinamento dell'esecuzione.
+
+**Obiettivo:** consentire al sistema di organizzare le attività dei diversi componenti senza richiedere l'avvio manuale di ogni agente.
+
+**Collegamenti:**
+- Supervisor: coordinamento e controllo generale.
+- Agenti specialistici: gestione delle rispettive attività.
+- Sistema centrale di controllo: avvio, arresto e stato.
+
+**Da verificare:** modalità effettiva di assegnazione dei compiti, raccolta dei risultati e gestione delle dipendenze tra agenti.
+
+## 3.2 Supervisor
+
+**Funzione:** supervisione dell'orchestrazione e controllo dello stato generale.
+
+**Obiettivo:** verificare che il sistema funzioni correttamente, riconoscere anomalie e impedire che il sistema continui a operare quando manca un componente essenziale.
+
+**Collegamenti:**
+- AI Workforce: supervisione dell'attività generale.
+- Agenti: controllo dello stato e delle condizioni operative.
+- Orchestrator: relazione con il processo decisionale.
+- Sistema centrale: stato ACTIVE, OFF ed ERROR.
+
+Il Supervisor è uno dei due componenti essenziali per dichiarare il sistema ACTIVE.
+
+Una precedente criticità riguardava il controllo incompleto del Trigger Engine: la presenza del Supervisor non garantiva che tutti i componenti critici fossero realmente monitorati.
+
+## 3.3 Trigger Engine
+
+**Funzione:** generazione e gestione dei trigger operativi.
+
+**Obiettivo:** trasformare le informazioni disponibili in eventi utilizzabili dal processo decisionale.
+
+**Collegamenti documentati:**
+- Produce `triggers.json`.
+- Il flusso previsto prosegue verso Orchestrator.
+- Supervisor deve controllarne lo stato.
+
+**Criticità storica:** il componente era risultato non avviato e il file `triggers.json` non aggiornato. La correzione e la verifica definitiva devono essere confermate nella candidata.
+
+## 3.4 News Agent
+
+**Funzione:** analisi delle notizie macroeconomiche.
+
+**Obiettivo:** fornire informazioni sugli eventi economici che possono influenzare il mercato.
+
+**Collegamenti previsti:**
+- Orchestrator: possibile utilizzo del contesto macroeconomico.
+- Forecast Agent e News Sentiment: possibili integrazioni informative.
+
+**Da verificare:** formato dei dati prodotti, destinatari effettivi e frequenza di aggiornamento.
+
+## 3.5 Social Agent
+
+**Funzione:** analisi del sentiment proveniente dai social e dalle informazioni di tendenza.
+
+**Obiettivo:** individuare orientamenti e cambiamenti del sentiment di mercato.
+
+**Collegamenti previsti:**
+- Orchestrator: utilizzo del contesto informativo.
+- News Agent e Social Scout: possibile integrazione delle informazioni.
+
+**Da verificare:** se produce dati distinti da Social Scout e News Sentiment e chi li utilizza.
+
+## 3.6 Cycle Agent
+
+**Funzione:** analisi dei cicli storici e della stagionalità del mercato.
+
+**Obiettivo:** individuare ricorrenze, comportamenti ciclici e possibili variazioni temporali.
+
+**Collegamenti previsti:**
+- Kronos Agent: possibile integrazione temporale.
+- Orchestrator: eventuale utilizzo dei risultati nell'analisi decisionale.
+
+**Da verificare:** dati utilizzati, output e destinatari.
+
+## 3.7 Volume Agent
+
+**Funzione:** analisi dei volumi di mercato.
+
+**Obiettivo:** fornire informazioni sull'attività del mercato e sulle variazioni dei volumi.
+
+**Collegamenti previsti:**
+- Technical Agent: possibile integrazione con l'analisi tecnica.
+- Signal Observer: possibile utilizzo nella valutazione dei segnali.
+- Orchestrator: eventuale utilizzo dei risultati.
+
+**Da verificare:** collegamenti effettivi e modalità di produzione dei risultati.
+
+## 3.8 Experience Agent
+
+**Funzione:** apprendimento dagli errori passati e aggiornamento della memoria.
+
+**Obiettivo:** conservare esperienze e informazioni utili per migliorare la valutazione delle situazioni future.
+
+**Collegamenti previsti:**
+- Reflection Agent: possibile scambio di informazioni sull'esperienza.
+- Decision Log e memoria: registrazione degli eventi e dei risultati.
+- Orchestrator: possibile consultazione delle esperienze precedenti.
+
+**Da verificare:** se l'apprendimento aggiorna realmente una memoria utilizzata dal sistema oppure si limita a registrare informazioni.
+
+## 3.9 Kronos Agent
+
+**Funzione:** analisi temporale e timing operativo.
+
+**Obiettivo:** valutare il fattore tempo nelle attività e nelle condizioni di mercato.
+
+**Collegamenti previsti:**
+- Cycle Agent: analisi dei cicli.
+- Orchestrator: eventuale utilizzo delle informazioni temporali.
+
+**Da verificare:** funzionamento effettivo, configurazione, output e collegamenti. In precedenti verifiche erano stati segnalati problemi operativi.
+
+## 3.10 NZT Agent
+
+**Funzione:** componente associato alla strategia NZT.
+
+**Obiettivo:** fornire l'elaborazione prevista dalla strategia NZT.
+
+**Collegamenti:**
+- Orchestrator: possibile integrazione nel processo decisionale.
+- Supervisor: controllo dello stato.
+
+**Da verificare:** funzione completa, logica effettivamente implementata, input, output e collegamenti. Non attribuire al componente capacità non dimostrate dal codice.
+
+## 3.11 Market Anomaly
+
+**Funzione:** rilevamento delle anomalie di mercato.
+
+**Obiettivo:** individuare condizioni anomale che potrebbero richiedere attenzione o modificare la valutazione del rischio.
+
+**Collegamenti previsti:**
+- Signal Observer: possibile utilizzo delle anomalie nella valutazione dei segnali.
+- Supervisor: eventuale segnalazione di condizioni critiche.
+- Orchestrator: eventuale utilizzo dei risultati.
+
+**Da verificare:** quali anomalie riconosce e come comunica i risultati.
+
+## 3.12 Signal Observer
+
+**Funzione:** osservazione e validazione dei segnali.
+
+**Obiettivo:** controllare i segnali generati dal sistema e fornire informazioni sulla loro validità.
+
+**Collegamenti previsti:**
+- Trigger Engine: possibile ricezione dei trigger.
+- Strategy Validator: possibile verifica aggiuntiva.
+- Orchestrator: eventuale utilizzo dei segnali valutati.
+
+**Da verificare:** se riceve realmente i trigger, quali controlli esegue e chi riceve il risultato finale.
+
+## 3.13 Strategy Validator
+
+**Funzione:** validazione delle strategie su dati storici.
+
+**Obiettivo:** verificare il comportamento delle strategie prima di considerare utilizzabili i relativi risultati.
+
+**Collegamenti previsti:**
+- Orchestrator: possibile ricezione delle informazioni di validazione.
+- Reflection Agent: possibile utilizzo dei risultati per analisi successive.
+
+**Da verificare:** quali strategie e dati analizza, criteri utilizzati e modalità di comunicazione.
+
+## 3.14 Reflection Agent
+
+**Funzione:** riflessione e analisi dei risultati precedenti.
+
+**Obiettivo:** individuare errori, incoerenze e possibili miglioramenti sulla base delle attività svolte.
+
+**Collegamenti previsti:**
+- Experience Agent: possibile scambio di esperienze.
+- Decision Log: consultazione degli eventi precedenti.
+- Supervisor: eventuale segnalazione di problemi.
+
+**Da verificare:** se produce raccomandazioni, registrazioni o modifiche effettive. Non deve modificare autonomamente strategie o soglie senza autorizzazione.
+
+## 3.15 Technical Agent
+
+**Funzione:** analisi tecnica del mercato.
+
+**Obiettivo:** fornire informazioni tecniche utili alla valutazione delle condizioni di mercato.
+
+**Collegamenti previsti:**
+- Volume Agent: possibile integrazione con i volumi.
+- Signal Observer: possibile utilizzo nell'osservazione dei segnali.
+- Orchestrator: eventuale utilizzo nel processo decisionale.
+
+**Da verificare:** indicatori, dati in ingresso, output e destinatari effettivi.
+
+## 3.16 Scouting Agent
+
+**Funzione:** attività di ricerca e individuazione di strumenti, tecnologie e risorse esterne.
+
+**Obiettivo:** individuare opportunità di miglioramento del progetto e strumenti potenzialmente utili.
+
+**Collegamenti:**
+- Scout GitHub.
+- Scout HF.
+- Scout Arxiv.
+
+**Da verificare:** come vengono raccolti, filtrati, classificati e trasmessi i risultati.
+
+## 3.17 Scout GitHub
+
+**Funzione:** ricerca di progetti e strumenti disponibili su GitHub.
+
+**Obiettivo:** individuare codice, librerie e progetti che potrebbero offrire soluzioni utili.
+
+**Collegamenti:**
+- Scouting Agent: coordinamento della ricerca.
+- Report Agent: possibile trasmissione dei risultati.
+
+**Da verificare:** modalità di selezione, valutazione e archiviazione delle risorse.
+
+## 3.18 Scout HF
+
+**Funzione:** ricerca di modelli e risorse su Hugging Face.
+
+**Obiettivo:** individuare modelli AI e strumenti potenzialmente utili al progetto.
+
+**Collegamenti:**
+- Scouting Agent: coordinamento della ricerca.
+- Report Agent: possibile trasmissione dei risultati.
+
+**Da verificare:** modelli individuati, compatibilità, requisiti e risultati effettivi.
+
+## 3.19 Scout Arxiv
+
+**Funzione:** ricerca di studi e pubblicazioni scientifiche su arXiv.
+
+**Obiettivo:** individuare ricerche e metodi che potrebbero contribuire allo sviluppo del sistema.
+
+**Collegamenti:**
+- Scouting Agent: coordinamento della ricerca.
+- Report Agent: possibile trasmissione dei risultati.
+
+**Da verificare:** selezione delle pubblicazioni, valutazione e collegamento con le attività di sviluppo.
+
+## 3.20 Web App
+
+**Funzione:** interfaccia web del sistema.
+
+**Obiettivo:** consentire all'utente di osservare lo stato del progetto e utilizzare i controlli disponibili.
+
+**Collegamenti:**
+- Sistema centrale `gestisci_ciclo.sh`.
+- Supervisor e componenti monitorati.
+- File di stato.
+- Dashboard e relative API.
+
+Nella candidata, gli endpoint `/api/system/start`, `/stop`, `/reset`, `/emergency` e `/status` sono collegati al sistema centrale di controllo.
+
+La Web App non deve essere considerata l'unico punto di controllo: i collegamenti desktop consentono di gestire il ciclo operativo anche senza dashboard.
+
+## 3.21 Controllo Remoto
+
+**Funzione:** servizio di controllo remoto.
+
+**Obiettivo:** consentire operazioni di controllo attraverso le interfacce previste.
+
+**Collegamenti:**
+- Sistema centrale di autorizzazione.
+- File `esecuzione_consentita`.
+- Endpoint `/ferma` e `/riavvia`.
+
+Nella candidata, le richieste di arresto e riavvio vengono rifiutate con HTTP 403 quando il sistema non è autorizzato.
+
+Il servizio è associato a systemd nel progetto esaminato.
+
+## 3.22 Report Agent
+
+**Funzione:** produzione di rapporti automatici.
+
+**Obiettivo:** raccogliere e presentare informazioni sullo stato e sui risultati del sistema.
+
+**Collegamenti previsti:**
+- Agenti produttori di informazioni.
+- Log e file di stato.
+- Report consultabili dall'utente.
+
+Nella candidata è associato a una pianificazione cron settimanale.
+
+**Da verificare:** quali fonti consulta e quali risultati produce realmente.
+
+## 3.23 Forecast Agent
+
+**Funzione:** produzione di previsioni.
+
+**Obiettivo:** elaborare informazioni previsionali utilizzabili nelle analisi del sistema.
+
+**Collegamenti:**
+- File `forecast.json`.
+- Possibile consultazione da parte di Orchestrator.
+
+Nella candidata è associato a una pianificazione cron ogni 15 minuti.
+
+**Da verificare:** dati utilizzati, metodo di elaborazione e destinatari effettivi delle previsioni.
+
+## 3.24 Social Scout
+
+**Funzione:** ricerca automatica di informazioni social e tendenze.
+
+**Obiettivo:** raccogliere informazioni esterne utili all'analisi del sentiment.
+
+**Collegamenti previsti:**
+- Social Agent.
+- News Sentiment.
+- Report Agent.
+
+Nella candidata è associato a una pianificazione cron ogni 30 minuti.
+
+**Da verificare:** fonti, dati prodotti e utilizzo effettivo dei risultati.
+
+## 3.25 Event Risk
+
+**Funzione:** gestione delle informazioni relative al rischio degli eventi.
+
+**Obiettivo:** individuare eventi che potrebbero influenzare il mercato e richiedere particolare attenzione.
+
+**Collegamenti previsti:**
+- News Agent.
+- Orchestrator.
+- Supervisor.
+
+Una precedente documentazione segnala che l'Orchestrator legge `event_risk.json` e che il produttore Event Risk non era stato attivato.
+
+**Criticità:** l'assenza del file era stata gestita con comportamento fail-open. Questo punto richiede una verifica specifica: i dati mancanti non devono essere interpretati come assenza di rischio.
+
+## 3.26 News Sentiment
+
+**Funzione:** analisi del sentiment delle notizie.
+
+**Obiettivo:** valutare l'orientamento delle informazioni provenienti dalle notizie e fornire un contesto aggiuntivo.
+
+**Collegamenti previsti:**
+- News Agent.
+- Social Scout.
+- Orchestrator.
+
+Una precedente verifica lo aveva classificato come componente non collegato alla catena decisionale, con output non utilizzato da altri componenti.
+
+**Da verificare:** se questa condizione è stata corretta nella candidata.
+
+---
+
+# 4. COMPONENTI ARCHITETTURALI AGGIUNTIVI
+
+I seguenti elementi sono importanti per comprendere il progetto, ma non fanno parte dei 26 nomi sopra elencati nel registro `TUTTI_AGENTI`.
+
+## 4.1 Orchestrator
+
+**Funzione:** coordinamento del processo decisionale.
+
+**Obiettivo:** raccogliere i contesti disponibili e valutare le condizioni per le possibili aperture operative.
+
+**Collegamenti documentati:**
+- Trigger Engine: ricezione dei trigger attraverso `triggers.json`.
+- Agenti di analisi: utilizzo dei contesti disponibili.
+- Supervisor: controllo del processo.
+- Bridge: trasmissione delle decisioni verso il sistema di esecuzione.
+
+L'Orchestrator rappresenta un elemento centrale della catena decisionale.
+
+## 4.2 Risk Manager
+
+**Funzione:** controllo dei limiti di rischio.
+
+**Obiettivo:** impedire che le operazioni superino i limiti autorizzati.
+
+Una configurazione precedentemente documentata prevedeva `max_lots = 0,01`.
+
+**Collegamenti previsti:**
+- Orchestrator: controllo delle decisioni operative.
+- Supervisor: protezione generale.
+- Bridge: eventuale verifica prima dell'esecuzione.
+
+Non modificare limiti e parametri senza autorizzazione del proprietario.
+
+## 4.3 Bridge
+
+**Funzione:** collegamento tra il sistema Python e MT4.
+
+**Obiettivo:** trasferire informazioni e operazioni tra il sistema di analisi e la piattaforma di trading.
+
+Il protocollo file-based precedentemente documentato comprende:
+- `account.json`
+- `orders.json`
+- `open_time.json`
+- `audit_status.json`
+- `decision_log.jsonl`
+- `triggers.json`
+- `forecast.json`
+
+Il protocollo e la sua compatibilità devono essere verificati separatamente per ciascuna versione del progetto.
+
+---
+
+# 5. FLUSSI DI COMUNICAZIONE DOCUMENTATI
+
+## 5.1 Catena decisionale
+
+La catena architetturale precedentemente documentata è:
+
+Trigger Engine → Orchestrator → Supervisor → Bridge → MT4
+
+Funzioni:
+1. Trigger Engine produce i trigger.
+2. Orchestrator raccoglie le informazioni e valuta le condizioni.
+3. Supervisor controlla le condizioni operative e di sicurezza.
+4. Bridge trasmette le informazioni al sistema di esecuzione.
+5. MT4 riceve le operazioni previste.
+
+Questa è la catena prevista. Non deve essere considerata interamente verificata nella candidata fino al completamento dei test end-to-end.
+
+## 5.2 Flusso informativo
+
+Gli agenti specialistici producono informazioni su:
+- mercato;
+- notizie;
+- sentiment;
+- volumi;
+- analisi tecnica;
+- cicli;
+- anomalie;
+- rischio degli eventi;
+- previsioni;
+- strategie.
+
+Queste informazioni devono essere raccolte e rese disponibili al processo decisionale.
+
+La mappa esatta dei file, delle API e dei destinatari deve essere ricostruita leggendo i sorgenti.
+
+## 5.3 Flusso di esperienza
+
+Il sistema prevede:
+- registrazione delle decisioni;
+- conservazione dei risultati;
+- analisi degli errori;
+- aggiornamento della memoria;
+- utilizzo delle esperienze precedenti.
+
+Experience Agent e Reflection Agent hanno ruoli collegati a questo processo.
+
+Occorre verificare che i dati registrati siano realmente utilizzati e non rimangano semplici file senza destinatari.
+
+## 5.4 Flusso di ricerca
+
+Scouting Agent coordina le attività di ricerca.
+
+Scout GitHub, Scout HF e Scout Arxiv individuano risorse differenti.
+
+I risultati devono essere filtrati e documentati prima di diventare proposte di integrazione.
+
+Nessun componente di ricerca deve modificare autonomamente il sistema operativo o introdurre nuove dipendenze.
+
+---
+
+# 6. REGOLE DI COORDINAMENTO
+
+L'architettura deve rispettare questi principi:
+
+1. AI Workforce coordina il lavoro degli agenti.
+2. Supervisor controlla lo stato e la sicurezza generale.
+3. Orchestrator gestisce il processo decisionale.
+4. Gli agenti specialistici producono informazioni e risultati.
+5. I risultati devono avere destinatari identificabili.
+6. Nessun agente deve essere considerato funzionante solo perché il suo processo è attivo.
+7. I componenti essenziali devono essere monitorati realmente.
+8. Se manca un componente essenziale, il sistema deve impedire nuove operazioni.
+9. OFF deve bloccare le attività automatiche del progetto.
+10. Le modifiche alle strategie e ai limiti decisionali richiedono l'autorizzazione del proprietario.
+
+---
+
+# 7. PUNTI ANCORA DA VERIFICARE
+
+La documentazione disponibile non permette ancora di confermare tutti i collegamenti individuali.
+
+Le verifiche prioritarie sono:
+
+- Mappare ogni file prodotto da ciascun agente.
+- Identificare tutti i componenti che leggono quei file.
+- Verificare le comunicazioni dirette tramite API o messaggi.
+- Verificare se AI Workforce assegna realmente attività.
+- Verificare se Supervisor controlla tutti i componenti essenziali.
+- Verificare la catena Trigger Engine → Orchestrator → Supervisor → Bridge.
+- Verificare il collegamento tra Experience Agent, Reflection Agent e memoria.
+- Verificare se Forecast Agent e News Sentiment producono dati utilizzati.
+- Verificare Event Risk e il comportamento in caso di dati mancanti.
+- Verificare la relazione tra Social Agent e Social Scout.
+- Verificare la funzione effettiva di Kronos e NZT.
+- Verificare quali componenti sono presenti nella dashboard e perché non tutti i 26 risultano visualizzati.
+
+---
+
+# 8. OBIETTIVO FINALE DELL'ARCHITETTURA
+
+AI Trading deve funzionare come un sistema coordinato e autonomo, non come un insieme di agenti indipendenti.
+
+Il modello di funzionamento desiderato è:
+
+**RACCOLTA → ANALISI → VALUTAZIONE → DECISIONE → CONTROLLO DEL RISCHIO → ESECUZIONE → REGISTRAZIONE → APPRENDIMENTO**
+
+Ogni componente deve avere:
+- una funzione definita;
+- un obiettivo verificabile;
+- ingressi identificabili;
+- risultati consultabili;
+- destinatari precisi;
+- un sistema di controllo;
+- una modalità sicura di arresto.
+
+L'autonomia non deve significare assenza di controllo.
+
+Il sistema deve poter lavorare senza supervisione continua, ma deve riconoscere gli errori, bloccare le attività quando necessario e conservare una traccia verificabile delle proprie decisioni.
+
+**Principio guida: ogni agente deve avere uno scopo, ogni risultato deve avere un destinatario e ogni collegamento deve poter essere verificato.**
