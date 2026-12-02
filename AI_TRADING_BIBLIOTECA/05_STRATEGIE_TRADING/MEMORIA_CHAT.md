@@ -49,10 +49,16 @@ Creata con incarico 08.36 in `/home/carlo/Progetti/AI_Trading_DOCUMENTAZIONE/`:
 | 08.37 | Memoria chat dinamica (questo documento) | COMPLETATO (v2.3, visione fondamentale integrata) |
 | 08.38 | Completamento operativo DEMO (Fase A) | COMPLETATO (calculate_pnl, modalità DEMO simulata, risk_manager portabile; T1, T2, T3, T5, T6, T7, T8 superati) |
 | 08.39 | — | NON ESISTENTE (nessun incarico 08.39 prodotto) |
-| 08.40 | Completamento operativo DEMO (ciclo orchestrator, due mercati, simulazione storica) | IN CORSO (ciclo orchestrator verificato: senza opportunità → HOLD, opportunità → BUY simulato con ticket; due mercati EUR/USD e XAU/USD configurati; infrastruttura simulazione storica predisposta) |
+| 08.40 | Completamento operativo DEMO (ciclo orchestrator, due mercati, simulazione storica) | BLOCCATO (ciclo orchestrator verificato: senza opportunità → HOLD, opportunità → BUY simulato con ticket; due mercati EUR/USD e XAU/USD configurati; infrastruttura simulazione storica predisposta; attività 1–4 e 6 completate e verificate; attività 5 simulazione storica progressiva BLOCCATA in attesa di dati storici reali — INCARICO 08.45) |
 | 08.41 | Audit continuità conversazioni e ricostruzione 08.41 | NON VERIFICABILE (nessuna traccia documentale in nessun progetto; vedi VERIFICA_0841/RAPPORTO_VERIFICA_0841.md) |
 | 08.43 | Analisi documentale completa | COMPLETATO (analisi_documentale_0843/ con 7 file output) |
 | 08.44 | Audit continuità conversazioni e ricostruzione 08.41 | COMPLETATO (VERIFICA_0841/AUDIT_CONTINUITA_CONVERSAZIONI_0844.md, 103 righe; solo lettura, nessuna modifica) |
+
+### NOTA INTEGRATIVA 08.46 — CORREZIONE STATO 08.40 (2026-12-02)
+
+L'incarico 08.40 è stato riclassificato da IN CORSO a **BLOCCATO** tramite l'INCARICO 08.45, in quanto l'attività 5 (simulazione storica progressiva) non è completabile per mancanza di dati storici reali (non si devono inventare dati). Le attività 1–4 e 6 restano completate e verificate. P6 (Preparazione MT4 DEMO) resta NON INIZIATO in attesa di autorizzazione Sala Riunioni.
+
+Evidenze: `INDICE_GENERALE_INCARICHI.md`, `REGISTRO_STATO_INCARICHI.md`, `INVENTARIO_RAPPORTI.csv` (stato BLOCCATO); `VERIFICA_0841/CHIUSURA_0840_COMPLETAMENTO_OPERATIVO.md` (nota integrativa 08.45).
 
 ## Architettura attuale (candidata)
 
