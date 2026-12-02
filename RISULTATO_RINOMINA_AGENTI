@@ -1,0 +1,1490 @@
+
+python3 - <<'PY'
+from pathlib import Path
+
+roots = [
+    Path.home() / "Progetti/AI_Trading",
+    Path.home() / "Progetti/AI_Trading_sandbox",
+    Path.home() / "Progetti/AI_Trading_candidate",
+]
+
+terms = (
+    "social_scout", "news_agent", "technical_agent",
+    "risk_manager", "supervisor", "display_name",
+    "displayName", "agent_registry"
+)
+ext = {".py", ".json", ".yaml", ".yml", ".toml", ".md"}
+
+for root in roots:
+    print(f"\n=== {root} ===")
+    if not root.is_dir():
+        print("DIRECTORY NON TROVATA")
+        continue
+    count = 0
+    for p in root.rglob("*"):
+PY  print(f"\nRIGHE TROVATE: {count}")]}")r() for t in terms)].venv", "venv")):
+
+=== /home/carlo/Progetti/AI_Trading ===
+
+/home/carlo/Progetti/AI_Trading/technical_agent.py
+  2: """technical_agent.py - Calcola indicatori tecnici (EMA, RSI, ADX, OBV).
+
+/home/carlo/Progetti/AI_Trading/audit_status.json
+  5: "supervisor": "active",
+  6: "news_agent": "active",
+  17: "technical_agent": "active"
+  21: "news_agent": "active",
+
+/home/carlo/Progetti/AI_Trading/STATO_ATTUALE.md
+  25: | **tmux supervisor** | ATTIVO | Watchdog, riavvia agenti, audit_status.json ogni 300s |
+  26: | **tmux news_agent** | ATTIVO | Scrive news_context.txt ogni 10 min |
+  47: | `news_context.txt` | 801 byte | 2026-11-29 12:49 | news_agent |
+  51: | `technical_context.txt` | 392 byte | 2026-11-29 12:54 | technical_agent |
+  74: | P001 | Supervisor controlla solo nome tmux, non processo figlio | ALTA | APERTO |
+  77: | — | Supervisor venv rotto (percorso venv non corretto) | ALTA | APERTO |
+
+/home/carlo/Progetti/AI_Trading/APERTURA_CHAT.md
+  28: - **Agenti attivi (15 tmux)**: ai_workforce, supervisor, news, social, cycle, volume, experience, kronos, nzt, market_anomaly, signal_observer, strategy_validator, reflection, tech
+  42: - `risk_manager.py`: size dinamico.
+  45: - `technical_agent.py`: indicatori (peso 0, solo log).
+
+/home/carlo/Progetti/AI_Trading/social_scout.py
+  2: """social_scout.py - Cerca sentiment EURUSD su Reddit via Agent-Reach.
+  85: print(f"[social_scout] Sentiment: {sentiment} | Posts: {posts_text[:100]}", flush=True)
+
+/home/carlo/Progetti/AI_Trading/HANDOFF.md
+  17: - supervisor: processo zombie, venv path sbagliato.
+  27: O3 - Supervisor v2. Legge tmux, riavvia critici, audit_status.json ogni 300s.
+  49: - **news**: ORFANO. news_agent scrive solo /tmp/news_score.txt. SOSPESO.
+  135: - news_agent.py fermo 2026-09-05. Scriveva solo /tmp/news_score.txt.
+  141: **news_agent.py v2** (113 righe):
+  147: - md5 news_agent.py = d5b5c99630b8ac0512a9b9440a4edc46
+  148: - Backup: news_agent.py.pre_o10.
+  157: - news_agent v2: "news: 10 titoli (4 macro), sentiment=positivo".
+
+/home/carlo/Progetti/AI_Trading/restart_log.json
+  10: "agent": "news_agent",
+  34: "agent": "news_agent",
+  58: "agent": "news_agent",
+  82: "agent": "news_agent",
+  136: "agent": "news_agent",
+
+/home/carlo/Progetti/AI_Trading/PROSSIMA_SESSIONE.md
+  41: 1. **P001** — Supervisor bug: controlla solo nome tmux, non processo figlio (CRITICO)
+  45: 5. **Supervisor venv rotto** — Percorso venv non corretto (ALTO)
+  69: | `supervisor_agent.py` | Watchdog (BUG P001) |
+
+/home/carlo/Progetti/AI_Trading/INVENTARIO_DISCO.md
+  6: | AI_Trading | 226 MB | Sistema live (orchestrator, supervisor, web_app) | AI_Trading | Attivo |
+
+/home/carlo/Progetti/AI_Trading/risk_manager.py
+  2: """risk_manager.py - Calcola size e verifica limiti (P044)."""
+
+/home/carlo/Progetti/AI_Trading/orchestrator.py
+  10: import risk_manager
+  876: # P044: size dinamico da risk_manager
+  877: risk = risk_manager.get_risk_decision(float(atr), action)
+
+/home/carlo/Progetti/AI_Trading/web_app.py
+  31: "news_agent":          "Analizza notizie macro.",
+  36: "supervisor":          "Supervisiona l'orchestrazione degli agenti.",
+  344: <div class="kpi-card"><div class="label">Salute Sistema (Supervisore)</div><div class="value {audit_color}">{audit_label}</div></div>
+
+/home/carlo/Progetti/AI_Trading/supervisor_agent.py
+  3: Supervisor Agent - v4 (P001 + Financial Guard, 2026-10-30)
+  40: "supervisor": "supervisor_agent.py",
+  41: "news_agent": "news_agent.py",
+  52: "technical_agent": "technical_agent.py",
+  56: CRITICAL = ["ai_workforce", "news_agent", "social_agent", "cycle_agent"]
+  60: "supervisor":       f"tmux new-session -d -s supervisor 'cd /home/carlo/Progetti/AI_Trading && {PY} supervisor_agent.py > /home/carlo/supervisor.log 2>&1'",
+  61: "news_agent":       f"tmux new-session -d -s news_agent 'cd /home/carlo/Progetti/AI_Trading && {PY} news_agent.py > /home/carlo/news_agent.log 2>&1'",
+  72: "technical_agent":  f"tmux new-session -d -s technical_agent 'cd /home/carlo/Progetti/AI_Trading && {PY} technical_agent.py > /home/carlo/technical_agent.log 2>&1'",
+
+/home/carlo/Progetti/AI_Trading/CONTESTO.md
+  86: - technical_agent legge per OBV.
+  127: - news_agent.py v2 (O10): Investing.com RSS, sentiment, news_context.txt ogni 10 min.
+  130: - technical_agent.py (P042): EMA, RSI, ADX, OBV (OBV da volume_data.json). Peso 0.
+  142: - In sintesi: supervisor falso positivo (P001), agenti muti (P004), loop sell
+  148: - orchestrator.py.pre_*, volume_agent.py.pre_p048, technical_agent.py.pre_obv
+  227: - P042: technical_agent. FATTO 2026-10-22.
+
+/home/carlo/Progetti/AI_Trading/news_agent.py
+  2: """news_agent.py v2 - Legge Investing.com RSS, filtra macro, sentiment.
+  106: print(f"Errore news_agent: {e}", flush=True)
+
+/home/carlo/Progetti/AI_Trading/AGENTS.md
+  30: - Riavvio supervisore: `tmux kill-session -t supervisor; tmux new-session ...`
+  43: - Non modificare orchestrator.py o supervisor_agent.py senza backup e test.
+  51: Se il supervisore ha bloccato l'orchestratore, non riavviarlo senza analisi.
+
+/home/carlo/Progetti/AI_Trading/ORGANIGRAMMA.md
+  57: | news_agent | `news_agent.py` | `news_context.txt` | +0.3 / 0 / -0.3 | 10 min |
+  72: ### 2.4 Supervisor (WATCHDOG)
+  73: - **File**: `supervisor_agent.py` (12319 byte, 2026-11-11)
+  74: - **Sessione tmux**: `supervisor`
+  102: | `news_context.txt` | news_agent | orchestrator | 10 min |
+  134: `ai_workforce`, `supervisor`, `news_agent`, `social_agent`, `cycle_agent`, `volume_agent`, `experience_agent`, `kronos_agent`, `nzt_agent`, `market_anomaly`, `signal_observer`, `st
+
+/home/carlo/Progetti/AI_Trading/docs/SESSION_STATE.md
+  15: - agent_registry: PASS
+
+/home/carlo/Progetti/AI_Trading/docs/AGENT_OPERATING_MODEL.md
+  13: Supervisor coordinates work.
+  29: ### SUPERVISOR
+  43: Supervisor must never assume an agent completed a check merely because agent reports PASS.
+  213: 8. supervisor validates checklist completeness.
+  221: Supervisor creates agents according to task graph.
+  247: Supervisor classifies failure:
+  304: - docs/research/AGENT_REGISTRY.json
+  329: Supervisor decides HOW.
+
+/home/carlo/Progetti/AI_Trading/docs/PENDENZE.md
+  20: ### [P001] Supervisor falso positivo su news_agent (e altri) [CHIUSA 2026-10-24]
+  23: - Contesto: supervisor_agent.py controllava solo esistenza sessione tmux.
+  24: - Azione: RISOLTA. supervisor_agent.py v3-bis (md5 a074dba2...): check con
+  27: False, zero duplicate session. Backup: supervisor_agent.py.pre_p001_v2.
+  161: sostituito da orchestrator.py + *_agent.py + supervisor_agent.py.
+  243: - audit_agent → utile ma duplica supervisor.
+  341: ### [P068] supervisor matcha python3 -c "script.py"
+  352: - Contesto: il supervisor v3 (pgrep, poi scartato) ha scritto 4 record
+
+/home/carlo/Progetti/AI_Trading/docs/DEVELOPMENT_RULES.md
+  27: Supervisor dynamically creates the workforce required by current task.
+  53: ### Owner / Supervisor / Agent model
+  60: SUPERVISOR:
+
+/home/carlo/Progetti/AI_Trading/docs/MAPPA_PROGETTO.md
+  29: - **news_agent.py** (3946 byte) — ATTIVO. Scrive news_context.txt (10 min).
+  44: ### 1.4 Supervisor e altri
+  45: - **supervisor_agent.py** (5421 byte) — ATTIVO. Watchdog.
+  56: | news_context.txt | news_agent | orchestrator | 10 min | ATTIVO |
+  103: | supervisor | supervisor_agent.py | ATTIVO |
+  104: | news_agent | news_agent.py | ATTIVO |
+  143: risk_manager, run_backtest_*, sentinel, skill_researcher,
+
+/home/carlo/Progetti/AI_Trading/docs/STATO_SISTEMA.md
+  10: news_agent: 1 windows (created Thu Oct 15 20:43:52 2026)
+  15: supervisor: 1 windows (created Wed Oct 14 21:58:49 2026)
+  188: - 10 November 2026 - d995a65: Fix: technical_agent scrive EMA9/EMA21 (allineamento trigger_engine)
+  204: - 10 November 2026 - 5094ee5: Feature: social_scout con Agent-Reach (Reddit sentiment)
+  205: - 10 November 2026 - 6ca0f26: Docs: social_scout adottato (Reddit sentiment integrato)
+  229: - supervisor venv rotto (percorso venv non corretto o mancante)
+  237: - correggere supervisor verificando percorso venv e riavviando servizi
+
+/home/carlo/Progetti/AI_Trading/docs/AUTONOMOUS_AGENT_MISSION.md
+  69: AGENT → TASK QUEUE → EXECUTOR → TESTER → REVIEWER → COMMITTER → REPORTER → SUPERVISOR.
+
+/home/carlo/Progetti/AI_Trading/docs/RICERCA_ESITI.md
+  47: - **Verdetto**: **ADOTTATO** per `social_scout.py`. Integrato nel sistema come segnale aggiuntivo.
+  49: ## 2026-11-10: social_scout.py (Agent-Reach integrato)
+  61: - Sistema riallineato: systemd + crontab + news_agent + cycle_agent + start_all.sh (web_app)
+  65: - Criteri stop: supervisore automatico (drawdown 8%, 3 loss) + manuale (PNL<0 e WR<30% a fine sett. 1)
+
+/home/carlo/Progetti/AI_Trading/docs/HANDOFF_PROMPT.md
+  223: Supervisor dynamically creates the workforce required by current task.
+  249: ### Owner / Supervisor / Agent model
+  256: SUPERVISOR:
+
+/home/carlo/Progetti/AI_Trading/docs/VIBE_TRADING_SKILLS.md
+  147: 1. Leggere codice di `sentiment-analysis` → confrontare con `news_agent`/`social_agent`.
+
+/home/carlo/Progetti/AI_Trading/docs/ORGANIGRAMMA.md
+  57: | news_agent | news_agent.py | news_context.txt | +0.3/0/-0.3 |
+  73: ### 2.4 Supervisor
+  75: - **File**: supervisor_agent.py (5421 byte, ott 14 21:37)
+  76: - **Sessione tmux**: supervisor
+  109: | news_context.txt | news_agent | orchestrator | 10 min |
+  139: ai_workforce, supervisor, news_agent, social_agent, cycle_agent,
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tests_DEPRECATED/test_orchestrator.py
+  30: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/web_app_backup.py
+  11: "news_agent": {"name": "Agente Notizie", "task": "Analizza notizie macro (guerre, crisi, tassi)."},
+  28: "news_agent": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 news_agent.py",
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/fusion_engine.py
+  1: from risk_manager import risk_manager
+  39: risk_ok, base_lot = risk_manager(equity)
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/orchestrator_simple.py
+  5: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/orchestrator_backup.py
+  8: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/risk_manager.py
+  116: def risk_manager(current_equity):
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/web_app_min.py
+  7: AGENTS = ["ai_workforce", "dashboard", "sentinel", "news_agent", "social_agent", "cycle_agent", "experience_agent", "strategy_tester_agent", "github_researcher", "skill_researcher"
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/py_files_DEPRECATED/audit_agent.py
+  15: "ai_workforce", "dashboard", "sentinel", "news_agent", "social_agent",
+  18: "sync_agent", "supervisor", "tool_updater", "yt_digest"
+  21: CRITICAL_AGENTS = ["ai_workforce", "news_agent", "social_agent", "cycle_agent"]
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/md_files_DEPRECATED/OBIETTIVI_PROGETTO.md
+  14: - **Supervisor** attivo – riavvia agenti caduti
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/md_files_DEPRECATED/MANUALE_PROGETTO.md
+  45: | `news_agent` | Agente Notizie | Analizza notizie macro (guerre, crisi, tassi). |
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/workforce_scheduler.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  78: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/task_dispatcher.py
+  13: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  53: "SUPERVISOR_GATE",
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/agent_pipeline.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/agent_supervisor.py
+  15: REGISTRY = ROOT / "docs" / "research" / "AGENT_REGISTRY.json"
+  41: tempfile.mkdtemp(prefix="ai_bridge_supervisor_")
+  110: print("AI_BRIDGE V3 — SUPERVISOR")
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/meeting_state.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/agent_sandbox.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  13: SUPERVISOR = ROOT / "tools/agent_supervisor.py"
+  55: ok_supervisor, _ = run(SUPERVISOR)
+  56: print(f"SUPERVISOR: {'PASS' if ok_supervisor else 'FAIL'}")
+  58: if not ok_supervisor:
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/stato_sistema.py
+  130: new_lines.append('- supervisor venv rotto (percorso venv non corretto o mancante)\n')
+  136: new_lines.append('- correggere supervisor verificando percorso venv e riavviando servizi\n')
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/candidate_discovery.py
+  14: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/project_state.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  63: - agent_registry: {registry_status}
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/workforce_daemon.py
+  17: [sys.executable, "tools/workforce_supervisor.py"],
+  41: print(f"DAEMON: SUPERVISOR_ERROR:{result.returncode}")
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/candidate_assignment.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  79: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/workforce_supervisor.py
+  20: class WorkforceSupervisor:
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/tools_DEPRECATED/workforce_orchestrator.py
+  12: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  158: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/backups_DEPRECATED/20260904/web_app.py
+  11: "news_agent": {"name": "Agente Notizie", "task": "Analizza notizie macro (guerre, crisi, tassi)."},
+  22: "supervisor": {"name": "Supervisor", "task": "Riavvia automaticamente gli agenti critici se si fermano."},
+  31: "news_agent": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 news_agent.py",
+  42: "supervisor": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 supervisor_agent.py",
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/sandbox_DEPRECATED/agent_lab/baseline/fusion_engine.py
+  1: from risk_manager import risk_manager
+  39: risk_ok, base_lot = risk_manager(equity)
+
+/home/carlo/Progetti/AI_Trading/docs/archive/2026-10/sandbox_DEPRECATED/agent_lab/baseline/risk_manager.py
+  116: def risk_manager(current_equity):
+
+/home/carlo/Progetti/AI_Trading/docs/workforce/state.json
+  22: "governance": "DETERMINISTIC_SUPERVISOR",
+
+/home/carlo/Progetti/AI_Trading/docs/workforce/ARCHITECTURE_IMPLEMENTATION.md
+  8: - Governance: deterministic supervisor/state machine.
+
+/home/carlo/Progetti/AI_Trading/docs/research/AGENT_ROLES.md
+  3: ## Supervisor
+
+/home/carlo/Progetti/AI_Trading/docs/research/AGENT_WORKFORCE_BENCHMARK.md
+  169: 1. **Liza** — highest fit: enforced supervisor/state machine + doer/reviewer + worktrees
+
+/home/carlo/Progetti/AI_Trading/docs/research/AGENT_CONTRACTS.json
+  123: "role": "SUPERVISOR",
+
+RIGHE TROVATE: 175
+
+=== /home/carlo/Progetti/AI_Trading_sandbox ===
+
+/home/carlo/Progetti/AI_Trading_sandbox/technical_agent.py
+  2: """technical_agent.py - Calcola indicatori tecnici (EMA, RSI, ADX, OBV).
+
+/home/carlo/Progetti/AI_Trading_sandbox/APERTURA_CHAT.md
+  31: - **Agenti attivi (15 tmux)**: ai_workforce, supervisor, news, social, cycle, volume, experience, kronos, nzt, market_anomaly, signal_observer, strategy_validator, reflection, tech
+  45: - `risk_manager.py`: size dinamico.
+  48: - `technical_agent.py`: indicatori (peso 0, solo log).
+
+/home/carlo/Progetti/AI_Trading_sandbox/social_scout.py
+  2: """social_scout.py - Cerca sentiment EURUSD su Reddit via Agent-Reach.
+  85: print(f"[social_scout] Sentiment: {sentiment} | Posts: {posts_text[:100]}", flush=True)
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0732_PIANO_TECNICO_RIPRISTINO.md
+  15: | CR1 | Disallineamento percorsi scrittura/lettura | Agenti scrivono in `/home/carlo/AI_Trading/`, orchestrator legge in `/home/carlo/Progetti/AI_Trading/` | news_agent, cycle_agen
+  17: | CR3 | `orders.json` non scritto dall'EA | `UpdateOrdersFile()` vuoto nel .mq4 | EA MT4, orchestrator, risk_manager, supervisor |
+  20: | CR6 | Supervisione solo su processi | `agent_alive()` controlla `ps`, non verifica output né freschezza | supervisor_agent |
+  33: - `news_agent.py`, `cycle_agent.py`, `reflection_agent.py`: percorsi di scrittura (documentati in AUDIT_0730, non direttamente verificabili senza eseguire gli agenti).
+  87: orchestrator, risk_manager (legge `account.json`, `orders.json`), supervisor (legge `account.json`, `orders.json`).
+  117: - `risk_manager.py`: riga 97 (`check_side_limit`).
+  126: orchestrator, risk_manager, supervisor, reflection_agent.
+  230: - `supervisor_agent.py`: righe 83-99 (`agent_alive`), righe 102-103 (`agent_status`), righe 114-140 (`check_financial_limits`).
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_D_DECISIONI_ESECUZIONE.md
+  17: | news_agent | Investing.com RSS (rete) | `news_context.txt` | 600s | Sentiment positivo/negativo/neutro da keyword |
+  21: | technical_agent | yfinance EURUSD=X 15m (rete) + `volume_data.json` | `technical_context.txt` | 900s | EMA9/21, RSI, ADX, OBV, Bollinger, ATR, direzione LONG/SHORT/STAND_ASIDE |
+  30: **Problema**: 3 dei 5 segnali usati da orchestrator (news, cycle, experience) scrivono in percorso diverso da quello letto da orchestrator (vedi Anomalia B2, B3, B4 in AUDIT_0730_B
+  55: - Output di news_agent, cycle_agent, reflection_agent (scrivono in percorso diverso).
+  100: 16. `risk_manager.get_risk_decision()` — drawdown, side limit, margin, daily loss (riga 873)
+  111: - news_agent, cycle_agent, reflection_agent: scrivono in percorso diverso, quindi i loro risultati NON arrivano a orchestrator (rotture B2, B3, B4).
+  113: - technical_agent: peso 0, solo log.
+  134: | Risk drawdown | risk_manager.py:53-65 | drawdown >= max_drawdown_pct | halt |
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_FASE2_COMUNICAZIONI.md
+  6: DATI (agenti contesto) → AGENTI → ORCHESTRATOR → GESTIONE DINAMICA (risk_manager) → SUPERVISOR → BRIDGE (EA MT4)
+  16: | `news_context.txt` (sentiment macro) | news_agent | `~/AI_Trading/news_context.txt` (= `/home/carlo/AI_Trading/`) | orchestrator `get_signal()` | `/home/carlo/Progetti/AI_Trading
+  21: | `technical_context.txt` | technical_agent | `/home/carlo/Progetti/AI_Trading/technical_context.txt` | orchestrator (`get_technical_trend`, `get_rsi`, filtri) e trigger_engine | s
+  24: | `account.json` (telemetria conto) | EA MT4 (OnTimer, 5s) | MT4 Files `account.json` | orchestrator `count_open_orders`, risk_manager, supervisor | MT4 Files `account.json` | OK (
+  25: | `orders.json` (stato ordini) | NESSUNO (EA `UpdateOrdersFile()` vuoto) | — | orchestrator `count_open_orders`, `get_open_order`, `get_asymmetric_thresholds`; risk_manager `check_
+  43: ### Rottura B: news_context.txt (news_agent → orchestrator)
+  44: `news_agent.py` riga 9: `CONTEXT_PATH = os.path.expanduser("~/AI_Trading/news_context.txt")` → `/home/carlo/AI_Trading/news_context.txt`.
+  46: **Effetto**: il sentiment news scritto da news_agent non è letto dall'orchestrator. Il segnale news resta a 0.0 (confermato da `decision_log.jsonl`: `news` varia ma solo perché orc
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0740_REVISIONE_PIANO_CR1.md
+  6: Vincoli rispettati: nessun codice modificato, nessuna configurazione creata, nessun agente/test/processo eseguito, nessun servizio/MT4/EA/Orchestrator/Supervisor/start_all, nessun 
+  22: | news_agent.py | 9 | B1 hardcoded |
+  25: | technical_agent.py | 13 (+15 MT4) | B2 hardcoded |
+  30: | risk_manager.py | 6 (+7,97 MT4) | B2 hardcoded |
+  31: | supervisor_agent.py | 14,19,60-74,192 (+18,28 MT4) | B2 hardcoded |
+  128: - **File interessati (12 + 1):** news_agent.py, cycle_agent.py, reflection_agent.py, technical_agent.py, volume_agent.py, social_agent.py, event_risk.py, orchestrator.py, risk_mana
+  129: - **Ordine modifiche:** 1) backup+md5; 2) `config.json`; 3) trigger_engine guardia; 4) news; 5) cycle; 6) technical; 7) volume; 8) social; 9) event_risk; 10) reflection; 11) orches
+
+/home/carlo/Progetti/AI_Trading_sandbox/HANDOFF.md
+  17: - supervisor: processo zombie, venv path sbagliato.
+  27: O3 - Supervisor v2. Legge tmux, riavvia critici, audit_status.json ogni 300s.
+  49: - **news**: ORFANO. news_agent scrive solo /tmp/news_score.txt. SOSPESO.
+  135: - news_agent.py fermo 2026-09-05. Scriveva solo /tmp/news_score.txt.
+  141: **news_agent.py v2** (113 righe):
+  147: - md5 news_agent.py = d5b5c99630b8ac0512a9b9440a4edc46
+  148: - Backup: news_agent.py.pre_o10.
+  157: - news_agent v2: "news: 10 titoli (4 macro), sentiment=positivo".
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0739_ISOLAMENTO_REALE_CR1.md
+  6: Vincoli rispettati: nessun file di progetto modificato/creato/copiato/cancellato (solo il presente rapporto), nessun agente/funzione/test/processo eseguito, nessun MT4/EA/Orchestra
+  17: **Tutti gli altri** (news, cycle, technical, volume, social, event_risk, reflection, orchestrator, risk_manager, supervisor, start_all) usano **path assoluti hardcoded** (letterali
+  25: | news_agent | — | B1 `/home/carlo/AI_Trading/news_context.txt` (hardcoded r.9) | NO (no env) | scrive B1 (root, fail) | **NO** |
+  27: | technical_agent | MT4 `volume_data.json` (r.15) | B2 `/home/carlo/Progetti/AI_Trading/technical_context.txt` (r.13) | NO | scrive B2 originale | **NO** |
+  71: | T6 | start_all/supervisor | NESSUNA | non serve | nessuno | **SÌ** |
+  91: - **MT4** `/home/carlo/Scrivania/XM MT4/MQL4/Files/`: `volume_data.json`, `orders.json`, `account.json` — hardcoded in technical/volume/orchestrator/risk_manager/supervisor/reflect
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0733_PREPARAZIONE_CR1.md
+  17: | B1 | `/home/carlo/AI_Trading/` (home) | news_agent, cycle_agent, reflection_agent, experience_agent |
+  18: | B2 | `/home/carlo/Progetti/AI_Trading/` (ORIGINALE) | technical_agent, volume_agent, social_agent, event_risk, orchestrator (letture), supervisor, risk_manager, forecast, news_se
+  20: | MT4 | `/home/carlo/Scrivania/XM MT4/MQL4/Files/` | orchestrator, risk_manager, supervisor, reflection, technical_agent, volume_agent, trigger_engine (allineati) |
+  35: | W1 | news_agent.py | `save_context()` | 9 (cost), 79/92 (open) | `~/AI_Trading/news_context.txt` → `/home/carlo/AI_Trading/news_context.txt` | orchestrator | `/home/carlo/AI_Trad
+  40: | W6 | technical_agent.py | `process()` | 13 (cost), 189 (open) | `/home/carlo/Progetti/AI_Trading/technical_context.txt` | orchestrator | B2 (ORIGINALE) | orchestrator r.92,106,22
+  57: report_agent.py r.4 (B2/docs), scouting_agent.py r.7 (B2/docs), strategy_validator.py r.5,6 (B2/strategie_*), scout_github/hf/arxiv (B2/docs/SCOUT_*), social_scout.py r.8,9 (B2/soc
+  100: orders.json, account.json, sl_commands.json, open_time.json, volume_data.json, ea_params.json, max_orders.txt: usati con lo stesso path da orchestrator, risk_manager, supervisor, r
+  106: - **Assoluti hardcoded:** orchestrator (tutti i letterali B2 e MT4), technical_agent r.13, volume_agent r.6,7, event_risk r.8, forecast r.8, market_anomaly r.7,8, signal_observer r
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0738_SICUREZZA_TEST_CR1.md
+  6: Vincoli rispettati: nessun file di progetto modificato/creato (solo il presente rapporto), nessun agente/processo eseguito, nessun MT4/EA/Orchestrator/Supervisor/start_all, nessun 
+  14: | news_agent | `save_context()` r.74-98 | — | `CONTEXT_PATH` r.79,92 (B1→B3) | SÌ `requests.get` investing r.40 | NO |
+  16: | technical_agent | `process()` r.174-208 | `VOLUME_JSON` MT4 r.20 | `CONTEXT_PATH` r.189 (B2→B3) | SÌ `yf.download` r.176 | NO |
+  63: | T6 | grep start_all/supervisor | NESSUNA | NO | NO |
+  91: | T6 | start_all/supervisor | — | NO | — | NO | lettura |
+  98: ## 8. RISK_MANAGER — SOLO B3
+  100: `risk_manager.py`:
+  104: - **Sì:** dopo cambio r.6, risk_manager usa esclusivamente B3 per i dati di progetto; i path MT4 restano esterni (non originale progetto). `load_config()` ha try/except default → n
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_C_OROLOGIO.md
+  20: | technical_agent | `technical_agent.py` | `datetime.now().isoformat()` | Ora locale, senza fuso | 190 |
+  21: | technical_agent | `technical_agent.py` | `time.sleep(900)` | intervallo ciclo | 213 |
+  25: | news_agent | `news_agent.py` | `time.ctime()` | Ora locale stringa | 80, 93 |
+  26: | news_agent | `news_agent.py` | `time.sleep(600)` | intervallo ciclo | 106 |
+  31: | risk_manager | `risk_manager.py` | nessuno | — | — |
+  32: | supervisor | `supervisor_agent.py` | `datetime.now().strftime` / `datetime.now().isoformat()` | Ora locale, senza fuso | 80, 209, 226 |
+  33: | supervisor | `supervisor_agent.py` | `time.sleep(300)` | intervallo ciclo | 291 |
+  61: 2. **Ora locale senza fuso**: `datetime.now()` / `time.ctime()` / `time.time()` — technical_agent, volume_agent, news_agent, social_agent, cycle_agent, supervisor, reflection, sign
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0731_VERIFICA_CAUSE_RADICE.md
+  6: Fonti esaminate: codice sorgente effettivo della sandbox (orchestrator.py, supervisor_agent.py, trigger_engine.py, risk_manager.py, AI_BRIDGE_EA.mq4, decision_log.jsonl) e rapporti
+  101: | news_agent | `~/AI_Trading/news_context.txt` | `/home/carlo/Progetti/AI_Trading/news_context.txt` (riga 310) | ROTTO |
+  121: 2. **`news_context.txt`**: news_agent scrive `~/AI_Trading/`, orchestrator legge `/home/carlo/Progetti/AI_Trading/` (riga 310).
+  127: 5. **Radici progetto duali**: `/home/carlo/AI_Trading` (news_agent, cycle_agent, reflection_agent per audit) vs `/home/carlo/Progetti/AI_Trading` (orchestrator, trigger_engine, sup
+  162: 2. **Ora locale senza fuso**: `datetime.now()` — orchestrator `write_decision` (riga 673), `check_time_stop` (riga 451); technical_agent, volume_agent, news_agent, social_agent, cy
+  177: ## 9. VERIFICA PUNTO 9 — SUPERVISOR CONTROLLA RISULTATI O SOLO PRESENZA PROCESSI?
+  181: `supervisor_agent.agent_alive()` (righe 83-99) esegue `ps -eo comm,args` e verifica che esista un processo `python3` con il nome dello script negli argomenti. Non verifica:
+  186: **Prova nel codice:** `supervisor_agent.py:83-99`. La funzione controlla solo `parts[0] in ("python3", "python") and script in parts[1]`.
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0735_DETTAGLI_CR1.md
+  14: | 1 | news_agent | news_agent.py |
+  17: | 4 | technical_agent | technical_agent.py |
+  31: | news_agent | r.9 | B1 `/home/carlo/AI_Trading/news_context.txt` | `/home/carlo/Progetti/AI_Trading_sandbox/news_context.txt` |
+  35: | technical_agent | r.13 | B2 `/home/carlo/Progetti/AI_Trading/technical_context.txt` | `/home/carlo/Progetti/AI_Trading_sandbox/technical_context.txt` |
+  51: | supervisor (supervisor_agent.py) | Supervisione (r.14 BASE, r.19 RISK_CONFIG, r.60-74 START_COMMANDS, r.192) | B2 `/home/carlo/Progetti/AI_Trading` | B3 `/home/carlo/Progetti/AI_
+  73: | T6 | Avvio/Supervisor stessa root | `grep "cd /home/carlo/Progetti/AI_Trading\b" start_all.sh supervisor_agent.py` | Nessun `cd` a B2; BASE=B3 |
+  102: 1. news_agent.py
+  106: 5. technical_agent.py
+
+/home/carlo/Progetti/AI_Trading_sandbox/risk_manager.py
+  2: """risk_manager.py - Calcola size e verifica limiti (P044)."""
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0737_PREPARAZIONE_SICURA_CR1.md
+  6: Vincoli rispettati: nessun file di progetto modificato/creato (solo il presente rapporto), nessun agente eseguito, nessun Orchestrator/Supervisor/start_all avviato, nessun MT4, nes
+  39: - **RILEVANTE per catena decisionale:** `risk_manager.py` r.6 `CONFIG_PATH=/home/carlo/Progetti/AI_Trading/config/risk_budget.json` (importato da orchestrator r.4, usato in `get_ri
+  40: - **Orfani/non catena decisionale (B2, non letti da orchestrator):** news_sentiment.py r.6,7; forecast_agent.py r.8; market_anomaly_agent.py r.7,8; signal_observer_agent.py r.6,7,8
+  42: - **start_all e Supervisor possono usare B3 senza dipendere da B2?**
+  44: - supervisor_agent.py: dopo cambio BASE (r.14), RISK_CONFIG (r.19), START_COMMANDS (r.60-74), r.192 → B3, nessuna dipendenza B2. `PY` venv (r.31) è esterno al progetto, non B2.
+  73: | T1 | news_agent.save_context(); cycle_agent.analyze_cycles(); technical_agent.process(); volume_agent.process(); social_agent.save_context(); event_risk.main() | B3/*_context.txt
+  89: 1. **Backup:** md5 + `cp -p` di tutti i file da modificare (10 + risk_manager) e degli storici B3 (`trading_memory.md`, `decision_log.jsonl`).
+  91: 3. **Modifica un solo componente** (es. news_agent.py r.9 → B3).
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_B_COMUNICAZIONI.md
+  21: | orders.json | EA MT4 (documentato, ma `UpdateOrdersFile()` vuoto nel .mq4 sandbox) | orchestrator, risk_manager, reflection_agent, supervisor | MT4 Files `orders.json` | JSON lis
+  22: | account.json | EA MT4 (OnTimer, 5s) | orchestrator, risk_manager, supervisor, web_app | MT4 Files `account.json` | JSON conto |
+  23: | volume_data.json | EA MT4 (OnTimer, 5s) | trigger_engine, volume_agent, technical_agent | MT4 Files `volume_data.json` | JSON `{volume, price}` |
+  32: | news_context.txt | news_agent.py | orchestrator.py (`get_signal`) | `~/AI_Trading/news_context.txt` (news_agent) vs `/home/carlo/Progetti/AI_Trading/news_context.txt` (orchestrat
+  36: | technical_context.txt | technical_agent.py | orchestrator (filtri, trigger_engine) | `/home/carlo/Progetti/AI_Trading/technical_context.txt` | 900s |
+  51: | audit_status.json | supervisor_agent.py (`write_audit`) | nessuno lettore attivo nel codice sandbox | `~/Progetti/AI_Trading/audit_status.json` | 300s |
+  52: | ALERT.md | supervisor_agent.py (`write_alert`) | nessuno (letto manualmente) | `~/Progetti/AI_Trading/docs/ALERT.md` | evento blocco |
+  53: | restart_log.json | supervisor_agent.py (storico v3, ora dismesso) | nessuno | `~/Progetti/AI_Trading/restart_log.json` | evento |
+
+/home/carlo/Progetti/AI_Trading_sandbox/orchestrator.py
+  4: import risk_manager
+  872: # P044: size dinamico da risk_manager
+  873: risk = risk_manager.get_risk_decision(float(atr), action)
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_FASE3_OROLOGIO.md
+  9: | technical_agent | `technical_agent.py` | `datetime.now().isoformat()` (riga 190) | Ora locale, senza fuso | Senza fuso orario. |
+  11: | news_agent | `news_agent.py` | `time.ctime()` (righe 80, 93) | Ora locale, stringa leggibile | Senza fuso. |
+  14: | risk_manager | `risk_manager.py` | nessun orologio (usa solo dati account) | — | — |
+  15: | supervisor | `supervisor_agent.py` | `datetime.now().strftime` (riga 80), `datetime.now().isoformat()` (righe 209, 226) | Ora locale, senza fuso | Senza fuso. |
+  31: 2. `datetime.now()` / `time.ctime()` / `time.time()` — ora locale del sistema, SENZA fuso (technical_agent, volume_agent, news_agent, social_agent, cycle_agent, supervisor, reflect
+  38: - `technical_agent`, `news_agent`, `social_agent`, `cycle_agent`, `supervisor`, `reflection`, `signal_observer`, `market_anomaly` usano ora locale senza fuso. Se il sistema cambia 
+  50: 3. `supervisor.check_financial_limits()`: usa `balance` vs `equity` per perdita giornaliera, non un timestamp di inizio giornata. Non c'è nozione di "giorno di trading" coerente co
+  59: | Raccolta dati mercato (yfinance / technical_agent) | 900s (tecnico) / 60s (volume) / 15s (trigger) | fino a 15 min (tecnico) |
+
+/home/carlo/Progetti/AI_Trading_sandbox/web_app.py
+  31: "news_agent":          "Analizza notizie macro.",
+  36: "supervisor":          "Supervisiona l'orchestrazione degli agenti.",
+  344: <div class="kpi-card"><div class="label">Salute Sistema (Supervisore)</div><div class="value {audit_color}">{audit_label}</div></div>
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_E_DIAGNOSI_FINALE.md
+  24: La catena logica è: DATI (agenti contesto) → AGENTI → ORCHESTRATOR → GESTIONE DINAMICA (risk_manager) → SUPERVISOR → BRIDGE (EA MT4).
+  27: - `news_agent`, `cycle_agent`, `reflection_agent` scrivono in `/home/carlo/AI_Trading/`;
+  39: - **news_agent, social_agent, cycle_agent, volume_agent, technical_agent**: scrivono file di contesto, ma orchestrator ne legge solo social e volume sul percorso corretto; news, cy
+  42: - **risk_manager**: calcola lots e halt correttamente se riceve dati, ma riceve `orders.json` assente e `account.json` non verificabile.
+  43: - **supervisor**: controlla processi vivi e limiti finanziari, ma non verifica freschezza né correttezza delle comunicazioni.
+  70: - `news_context.txt` (news_agent → orchestrator): ROTTO (path diversi).
+  77: - `audit_status.json`: prodotto dal supervisor, non letto da nessun componente attivo.
+  118: ## 8. SUPERVISOR: RILEVA REALMENTE LE ANOMALIE?
+
+/home/carlo/Progetti/AI_Trading_sandbox/supervisor_agent.py
+  3: Supervisor Agent - v4 (P001 + Financial Guard, 2026-10-30)
+  41: "supervisor": "supervisor_agent.py",
+  42: "news_agent": "news_agent.py",
+  53: "technical_agent": "technical_agent.py",
+  57: CRITICAL = ["ai_workforce", "trigger_engine", "news_agent", "social_agent", "cycle_agent"]
+  62: "supervisor":       f"tmux new-session -d -s supervisor 'cd /home/carlo/Progetti/AI_Trading && {PY} supervisor_agent.py > /home/carlo/supervisor.log 2>&1'",
+  63: "news_agent":       f"tmux new-session -d -s news_agent 'cd /home/carlo/Progetti/AI_Trading && {PY} news_agent.py > /home/carlo/news_agent.log 2>&1'",
+  74: "technical_agent":  f"tmux new-session -d -s technical_agent 'cd /home/carlo/Progetti/AI_Trading && {PY} technical_agent.py > /home/carlo/technical_agent.log 2>&1'",
+
+/home/carlo/Progetti/AI_Trading_sandbox/CONTESTO.md
+  86: - technical_agent legge per OBV.
+  127: - news_agent.py v2 (O10): Investing.com RSS, sentiment, news_context.txt ogni 10 min.
+  130: - technical_agent.py (P042): EMA, RSI, ADX, OBV (OBV da volume_data.json). Peso 0.
+  142: - In sintesi: supervisor falso positivo (P001), agenti muti (P004), loop sell
+  148: - orchestrator.py.pre_*, volume_agent.py.pre_p048, technical_agent.py.pre_obv
+  227: - P042: technical_agent. FATTO 2026-10-22.
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0730_FASE1_INVENTARIO.md
+  13: **Funzione prevista**: legge i 5 segnali di contesto, calcola un punteggio composito, decide BUY/SELL/HOLD, applica filtri (trend, RSI, candela, trigger fresco), calcola volume/SL/
+  17: **Comunica con**: risk_manager (import diretto), EA MT4 (file comando/risposta), tutti i file di contesto.
+  23: ## 2. SUPERVISORE (watchdog e blocco finanziario)
+  25: **File responsabile**: `supervisor_agent.py` (298 righe)
+  31: **Componenti monitorati (SCRIPTS, 15 voci)**: ai_workforce (orchestrator), trigger_engine, supervisor, news_agent, social_agent, cycle_agent, volume_agent, experience_agent, kronos
+  32: **Critici (CRITICAL)**: ai_workforce, trigger_engine, news_agent, social_agent, cycle_agent.
+  33: **Nota**: `scouting_agent` (lanciato da `start_all.sh`) NON è nel dizionario SCRIPTS del supervisor → non monitorato.
+  34: **Percorso venv**: `PY = /home/carlo/AI_Trading_Agents/venv/bin/python3` (riga 31). Se venv assente/rotto, gli agenti non partono e il supervisor non li può riavviare.
+
+/home/carlo/Progetti/AI_Trading_sandbox/AUDIT_0734_VERIFICA_FINALE_CR1.md
+  14: - **Scrive:** `news_agent.py` → `save_context()` r.9 (cost), r.79/92 (open).
+  55: - **Nota:** `risk_budget.json` è richiesto da `risk_manager.py` r.6 (B2), `supervisor_agent.py` r.19 (B2), `nzt_agent.py` r.6 (B3), `kronos_agent.py` r.6 (B3). In B3 è già presente
+  60: ## 3. START_ALL E SUPERVISOR — VERIFICA
+  64: - **Componenti avviati:** trigger_engine, orchestrator (ai_workforce), supervisor, news_agent, social_agent, cycle_agent, volume_agent, experience_agent, kronos_agent, nzt_agent, m
+  67: ### supervisor_agent.py
+  69: - **Componenti avviati/gestiti:** SCRIPTS dict r.38-54 (15 agenti); CRITICAL r.57 = ai_workforce, trigger_engine, news_agent, social_agent, cycle_agent.
+  71: - **Impatto:** se supervisor resta B2 mentre gli agenti vanno B3, `agent_alive()` (ps) funziona comunque (controllo processi), ma audit/status e riavvii restano su B2; `generate_di
+  90: 1. **Backup** (md5) di: orchestrator.py, news_agent.py, cycle_agent.py, reflection_agent.py, technical_agent.py, volume_agent.py, social_agent.py, event_risk.py, start_all.sh, supe
+
+/home/carlo/Progetti/AI_Trading_sandbox/news_agent.py
+  2: """news_agent.py v2 - Legge Investing.com RSS, filtra macro, sentiment.
+  106: print(f"Errore news_agent: {e}", flush=True)
+
+/home/carlo/Progetti/AI_Trading_sandbox/AGENTS.md
+  30: - Riavvio supervisore: `tmux kill-session -t supervisor; tmux new-session ...`
+  43: - Non modificare orchestrator.py o supervisor_agent.py senza backup e test.
+  51: Se il supervisore ha bloccato l'orchestratore, non riavviarlo senza analisi.
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/SESSION_STATE.md
+  15: - agent_registry: PASS
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/AGENT_OPERATING_MODEL.md
+  13: Supervisor coordinates work.
+  29: ### SUPERVISOR
+  43: Supervisor must never assume an agent completed a check merely because agent reports PASS.
+  213: 8. supervisor validates checklist completeness.
+  221: Supervisor creates agents according to task graph.
+  247: Supervisor classifies failure:
+  304: - docs/research/AGENT_REGISTRY.json
+  329: Supervisor decides HOW.
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/PENDENZE.md
+  20: ### [P001] Supervisor falso positivo su news_agent (e altri) [CHIUSA 2026-10-24]
+  23: - Contesto: supervisor_agent.py controllava solo esistenza sessione tmux.
+  24: - Azione: RISOLTA. supervisor_agent.py v3-bis (md5 a074dba2...): check con
+  27: False, zero duplicate session. Backup: supervisor_agent.py.pre_p001_v2.
+  161: sostituito da orchestrator.py + *_agent.py + supervisor_agent.py.
+  243: - audit_agent → utile ma duplica supervisor.
+  341: ### [P068] supervisor matcha python3 -c "script.py"
+  352: - Contesto: il supervisor v3 (pgrep, poi scartato) ha scritto 4 record
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/DEVELOPMENT_RULES.md
+  27: Supervisor dynamically creates the workforce required by current task.
+  53: ### Owner / Supervisor / Agent model
+  60: SUPERVISOR:
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/MAPPA_PROGETTO.md
+  29: - **news_agent.py** (3946 byte) — ATTIVO. Scrive news_context.txt (10 min).
+  44: ### 1.4 Supervisor e altri
+  45: - **supervisor_agent.py** (5421 byte) — ATTIVO. Watchdog.
+  56: | news_context.txt | news_agent | orchestrator | 10 min | ATTIVO |
+  103: | supervisor | supervisor_agent.py | ATTIVO |
+  104: | news_agent | news_agent.py | ATTIVO |
+  143: risk_manager, run_backtest_*, sentinel, skill_researcher,
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/STATO_SISTEMA.md
+  10: news_agent: 1 windows (created Thu Oct 15 20:43:52 2026)
+  15: supervisor: 1 windows (created Wed Oct 14 21:58:49 2026)
+  188: - 10 November 2026 - d995a65: Fix: technical_agent scrive EMA9/EMA21 (allineamento trigger_engine)
+  204: - 10 November 2026 - 5094ee5: Feature: social_scout con Agent-Reach (Reddit sentiment)
+  205: - 10 November 2026 - 6ca0f26: Docs: social_scout adottato (Reddit sentiment integrato)
+  229: - supervisor venv rotto (percorso venv non corretto o mancante)
+  237: - correggere supervisor verificando percorso venv e riavviando servizi
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/AUTONOMOUS_AGENT_MISSION.md
+  69: AGENT → TASK QUEUE → EXECUTOR → TESTER → REVIEWER → COMMITTER → REPORTER → SUPERVISOR.
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/RICERCA_ESITI.md
+  47: - **Verdetto**: **ADOTTATO** per `social_scout.py`. Integrato nel sistema come segnale aggiuntivo.
+  49: ## 2026-11-10: social_scout.py (Agent-Reach integrato)
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/HANDOFF_PROMPT.md
+  223: Supervisor dynamically creates the workforce required by current task.
+  249: ### Owner / Supervisor / Agent model
+  256: SUPERVISOR:
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/VIBE_TRADING_SKILLS.md
+  147: 1. Leggere codice di `sentiment-analysis` → confrontare con `news_agent`/`social_agent`.
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/ORGANIGRAMMA.md
+  57: | news_agent | news_agent.py | news_context.txt | +0.3/0/-0.3 |
+  73: ### 2.4 Supervisor
+  75: - **File**: supervisor_agent.py (5421 byte, ott 14 21:37)
+  76: - **Sessione tmux**: supervisor
+  109: | news_context.txt | news_agent | orchestrator | 10 min |
+  139: ai_workforce, supervisor, news_agent, social_agent, cycle_agent,
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tests_DEPRECATED/test_orchestrator.py
+  30: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/web_app_backup.py
+  11: "news_agent": {"name": "Agente Notizie", "task": "Analizza notizie macro (guerre, crisi, tassi)."},
+  28: "news_agent": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 news_agent.py",
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/fusion_engine.py
+  1: from risk_manager import risk_manager
+  39: risk_ok, base_lot = risk_manager(equity)
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/orchestrator_simple.py
+  5: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/orchestrator_backup.py
+  8: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/risk_manager.py
+  116: def risk_manager(current_equity):
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/web_app_min.py
+  7: AGENTS = ["ai_workforce", "dashboard", "sentinel", "news_agent", "social_agent", "cycle_agent", "experience_agent", "strategy_tester_agent", "github_researcher", "skill_researcher"
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/py_files_DEPRECATED/audit_agent.py
+  15: "ai_workforce", "dashboard", "sentinel", "news_agent", "social_agent",
+  18: "sync_agent", "supervisor", "tool_updater", "yt_digest"
+  21: CRITICAL_AGENTS = ["ai_workforce", "news_agent", "social_agent", "cycle_agent"]
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/md_files_DEPRECATED/OBIETTIVI_PROGETTO.md
+  14: - **Supervisor** attivo – riavvia agenti caduti
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/md_files_DEPRECATED/MANUALE_PROGETTO.md
+  45: | `news_agent` | Agente Notizie | Analizza notizie macro (guerre, crisi, tassi). |
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/workforce_scheduler.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  78: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/task_dispatcher.py
+  13: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  53: "SUPERVISOR_GATE",
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/agent_pipeline.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/agent_supervisor.py
+  15: REGISTRY = ROOT / "docs" / "research" / "AGENT_REGISTRY.json"
+  41: tempfile.mkdtemp(prefix="ai_bridge_supervisor_")
+  110: print("AI_BRIDGE V3 — SUPERVISOR")
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/meeting_state.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/agent_sandbox.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  13: SUPERVISOR = ROOT / "tools/agent_supervisor.py"
+  55: ok_supervisor, _ = run(SUPERVISOR)
+  56: print(f"SUPERVISOR: {'PASS' if ok_supervisor else 'FAIL'}")
+  58: if not ok_supervisor:
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/stato_sistema.py
+  130: new_lines.append('- supervisor venv rotto (percorso venv non corretto o mancante)\n')
+  136: new_lines.append('- correggere supervisor verificando percorso venv e riavviando servizi\n')
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/candidate_discovery.py
+  14: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/project_state.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  63: - agent_registry: {registry_status}
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/workforce_daemon.py
+  17: [sys.executable, "tools/workforce_supervisor.py"],
+  41: print(f"DAEMON: SUPERVISOR_ERROR:{result.returncode}")
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/candidate_assignment.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  79: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/workforce_supervisor.py
+  20: class WorkforceSupervisor:
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/tools_DEPRECATED/workforce_orchestrator.py
+  12: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  158: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/backups_DEPRECATED/20260904/web_app.py
+  11: "news_agent": {"name": "Agente Notizie", "task": "Analizza notizie macro (guerre, crisi, tassi)."},
+  22: "supervisor": {"name": "Supervisor", "task": "Riavvia automaticamente gli agenti critici se si fermano."},
+  31: "news_agent": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 news_agent.py",
+  42: "supervisor": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 supervisor_agent.py",
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/sandbox_DEPRECATED/agent_lab/baseline/fusion_engine.py
+  1: from risk_manager import risk_manager
+  39: risk_ok, base_lot = risk_manager(equity)
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/archive/2026-10/sandbox_DEPRECATED/agent_lab/baseline/risk_manager.py
+  116: def risk_manager(current_equity):
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/workforce/state.json
+  22: "governance": "DETERMINISTIC_SUPERVISOR",
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/workforce/ARCHITECTURE_IMPLEMENTATION.md
+  8: - Governance: deterministic supervisor/state machine.
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/research/AGENT_ROLES.md
+  3: ## Supervisor
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/research/AGENT_WORKFORCE_BENCHMARK.md
+  169: 1. **Liza** — highest fit: enforced supervisor/state machine + doer/reviewer + worktrees
+
+/home/carlo/Progetti/AI_Trading_sandbox/docs/research/AGENT_CONTRACTS.json
+  123: "role": "SUPERVISOR",
+
+/home/carlo/Progetti/AI_Trading_sandbox/replay/replay_supervisor.py
+  2: """replay_supervisor.py - Integrazione Supervisor nel replay storico.
+  3: Riusa le funzioni REALI di supervisor_agent (agent_status, check_financial_limits,
+  14: import supervisor_agent  # noqa: E402
+  18: """Esegue un ciclo di controllo supervisor (no restart). Ritorna dict esito."""
+  19: supervisor_agent.datetime = clock.fake_datetime()
+  21: status = supervisor_agent.agent_status()
+  24: fin_ok, fin_reason = supervisor_agent.check_financial_limits()
+  26: supervisor_agent.write_audit(status, fin_ok, fin_reason)
+
+/home/carlo/Progetti/AI_Trading_sandbox/replay/replay_driver.py
+  34: from replay_supervisor import run_check as supervisor_check  # noqa: E402
+  104: supervisor_checks = []
+  164: # Supervisor ogni 20 candele (300s virtuali)
+  166: supervisor_checks.append(supervisor_check(clock, jail, replay_dir))
+  261: # supervisor checks
+  262: sup_path = os.path.join(replay_dir, "replay_supervisor.jsonl")
+  264: for s in supervisor_checks:
+  266: summary["supervisor_checks"] = len(supervisor_checks)
+
+RIGHE TROVATE: 432
+
+=== /home/carlo/Progetti/AI_Trading_candidate ===
+
+/home/carlo/Progetti/AI_Trading_candidate/technical_agent.py
+  2: """technical_agent.py - Calcola indicatori tecnici (EMA, RSI, ADX, OBV).
+
+/home/carlo/Progetti/AI_Trading_candidate/audit_status.json
+  29: "news_agent": {
+  76: "technical_agent": {
+  206: "news_agent": "healthy",
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0824_AUDIT_FINALE_CANDIDATE.md
+  61: `trigger_engine`, `ai_workforce`, `supervisor`, `news_agent`, `social_agent`, `cycle_agent`, `volume_agent`, `experience_agent`, `kronos_agent`, `nzt_agent`, `market_anomaly`, `sig
+  63: **Componenti essenziali** (determinano stato ACTIVE): `ai_workforce`, `supervisor`
+  69: - `social_scout` — cron (ogni 30 min)
+  79: - `social_scout.py` — blocca esecuzione in `main()` se OFF
+  154: | 4 componenti esternamente gestiti | `controllo_remoto` (systemd), `report_agent`, `forecast_agent`, `social_scout` (cron) possono essere avviati dai loro meccanismi originari anc
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0811_RACE_CONDITION_ORDERS.md
+  18: | `risk_manager.py` | 100 | LETTURA | `open()` diretto | NESSUNO |
+  19: | `supervisor_agent.py` | 358,385 | LETTURA | `open()` diretto | NESSUNO |
+
+/home/carlo/Progetti/AI_Trading_candidate/APERTURA_CHAT.md
+  31: - **Agenti attivi (15 tmux)**: ai_workforce, supervisor, news, social, cycle, volume, experience, kronos, nzt, market_anomaly, signal_observer, strategy_validator, reflection, tech
+  45: - `risk_manager.py`: size dinamico.
+  48: - `technical_agent.py`: indicatori (peso 0, solo log).
+
+/home/carlo/Progetti/AI_Trading_candidate/test_0807_integration.py
+  25: from risk_manager import get_risk_decision, check_side_limit
+  26: from supervisor_agent import check_output_freshness, agent_status, check_financial_limits
+  29: import risk_manager
+  30: import supervisor_agent
+  56: print(f"risk_manager.BASE: {risk_manager.BASE}")
+  57: print(f"supervisor_agent.BASE: {supervisor_agent.BASE}")
+  72: # risk_manager paths
+  73: risk_manager.ACCOUNT_PATH = self.account_path
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0808_TEST_AUTOMATICI_REGRESSIONE.md
+  24: | `supervisor_agent.py` | 549 | Supervisione, freschezza output, limiti finanziari |
+  25: | `risk_manager.py` | 140 | Size, drawdown, margine, daily loss, side limit |
+  54: ### B. Gestione rischio (risk_manager) — 14 test
+  64: ### C. Supervisor (supervisor_agent) — 10 test
+  114: | CR6 Supervisor stati | SA_fresh_* (6 stati), SA_should_block | PASS |
+  157: | supervisor_agent.py | 0807 integrazione | test_0808_unit (C) | PASS | kill/restart non testati (servizi) | Media |
+  158: | risk_manager.py | 0807 integrazione | test_0808_unit (B) | PASS | nessuna | Bassa |
+
+/home/carlo/Progetti/AI_Trading_candidate/social_scout.py
+  2: """social_scout.py - Cerca sentiment EURUSD su Reddit via Agent-Reach.
+  54: print("[social_scout] Esecuzione bloccata: sistema in stato OFF.", flush=True)
+  95: print(f"[social_scout] Sentiment: {sentiment} | Posts: {posts_text[:100]}", flush=True)
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0811_TEST_INDIVIDUALI_AGENTI.md
+  13: | news_agent | news_agent.py | sentiment news | RSS investing.com | news_context.txt | RETE (RSS) | NESSUNO | NO | NOT TESTED | test con RSS mock |
+  17: | technical_agent | technical_agent.py | EMA/RSI/ADX | yfinance + volume_data | technical_context.txt | RETE (yfinance) | NESSUNO | NO | NOT TESTED | test con dati mock |
+  56: | technical_agent:16 | `/home/carlo/Scrivania/XM MT4/MQL4/Files/volume_data.json` | LETTURA MT4 |
+  58: | supervisor_agent:19,29 | MT4 account.json, orders.json | LETTURA MT4 |
+  61: | risk_manager:8,9 | MT4 account/orders | LETTURA MT4 |
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0823_CONTROLLO_ATTIVITA_AUTOMATICHE.md
+  12: Risolvere nella candidata il problema dei componenti gestiti da cron e systemd (controllo_remoto, report_agent, forecast_agent, social_scout) che potevano eseguirsi anche quando il
+  25: | social_scout | Cron (`*/30 * * * *`, ogni 30 min) | Crontab sistema | No (esterno al ciclo, script protetto) |
+  60: | `social_scout.py` | Inizio di `main()` | Stampa "Esecuzione bloccata" e restituisce |
+  131: | 4 componenti esternamente gestiti | `controllo_remoto` (systemd), `report_agent`, `forecast_agent`, `social_scout` (cron) possono tecnicamente essere avviati dai loro meccanismi 
+  147: | `social_scout.py` | Aggiunto controllo autorizzazione in `main()` |
+  156: Il controllo delle attività automatiche è implementato e verificato. Quando il sistema è in stato OFF, nessuna delle 4 attività automatiche (controllo_remoto, report_agent, forecas
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0732_PIANO_TECNICO_RIPRISTINO.md
+  15: | CR1 | Disallineamento percorsi scrittura/lettura | Agenti scrivono in `/home/carlo/AI_Trading/`, orchestrator legge in `/home/carlo/Progetti/AI_Trading/` | news_agent, cycle_agen
+  17: | CR3 | `orders.json` non scritto dall'EA | `UpdateOrdersFile()` vuoto nel .mq4 | EA MT4, orchestrator, risk_manager, supervisor |
+  20: | CR6 | Supervisione solo su processi | `agent_alive()` controlla `ps`, non verifica output né freschezza | supervisor_agent |
+  33: - `news_agent.py`, `cycle_agent.py`, `reflection_agent.py`: percorsi di scrittura (documentati in AUDIT_0730, non direttamente verificabili senza eseguire gli agenti).
+  87: orchestrator, risk_manager (legge `account.json`, `orders.json`), supervisor (legge `account.json`, `orders.json`).
+  117: - `risk_manager.py`: riga 97 (`check_side_limit`).
+  126: orchestrator, risk_manager, supervisor, reflection_agent.
+  230: - `supervisor_agent.py`: righe 83-99 (`agent_alive`), righe 102-103 (`agent_status`), righe 114-140 (`check_financial_limits`).
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_COMPLESSIVO_08_00_08_10.md
+  34: | Unitari orders_manager/risk/supervisor/trigger/orchestrator | test_0808_unit.py | 63/63 PASS |
+  80: - kill/restart supervisor via tmux: NOT TESTED (divieto avvio).
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0812C_COLLAUDO_MQL4_WINE.md
+  77: - test_0812b_supervisor: 8/8 PASS.
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0821_VERIFICA_FINALE_INTEGRAZIONE.md
+  23: | 2 | supervisor | Sì | Sì | Sì (essenziale) |
+  24: | 3 | news_agent | Sì | Sì | Sì |
+  35: | 14 | technical_agent | Sì | Sì | Sì |
+  57: | social_scout | Cron (ogni 30 min) | Esecuzione pianificata esterna |
+  63: `trigger_engine ai_workforce supervisor news_agent social_agent cycle_agent volume_agent experience_agent kronos_agent nzt_agent market_anomaly signal_observer strategy_validator r
+  100: - **Non classificati come guasti**: `gestisci_ciclo.sh` non verifica che tutti gli agenti di `TUTTI_AGENTI` siano attivi per dichiarare lo stato ACTIVE. Solo i componenti essenzial
+  117: `AVVIA` dichiara ACTIVE solo se i componenti essenziali (`ai_workforce`, `supervisor`) sono attivi dopo l'esecuzione di `start_all.sh`.
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0831_AVVIO_DASHBOARD_DESKTOP.md
+  98: - I 4 componenti esternamente gestiti (controllo_remoto systemd, report_agent/forecast_agent/social_scout cron) restano indipendenti dal ciclo e non sono arrestabili dal pulsante (
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0810_COLLAUDO_INTEGRATO.md
+  27: | 6 | Supervisor | PASS | check_output_freshness = healthy |
+  44: 4. `supervisor.check_output_freshness` → healthy.
+  60: | kill/restart supervisor via tmux | NOT TESTED | Divieto avvio servizi |
+
+/home/carlo/Progetti/AI_Trading_candidate/test_0812b_supervisor.py
+  2: """test_0812b_supervisor.py - Validazione semantica Supervisor (08.12-B).
+  7: import supervisor_agent as sa
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0807_INTEGRAZIONE_COMPONENTI.md
+  56: **Verifica**: Supervisor distingue stati (`healthy`/`stale`/`missing`/`corrupt`/`empty`). `check_triggers()` con `check_fresh=True` blocca su file vuoto/corrotto. CR6 verificato.
+  75: **Obiettivo**: Verifica CR3 - `orders_manager.py` centrale, ciclo vita ordini, risk_manager allineato.
+  93: **Obiettivo**: Verifica persistenza stato e blocco supervisor su perdite consecutive/drawdown.
+  103: **Verifica**: Supervisor blocca orchestratore su 3 loss consecutive (CR6) e drawdown > 8% (configurabile). Recupero stato completo dopo riavvio.
+  113: | `risk_manager` | BASE, CONFIG_PATH | PASS |
+  114: | `supervisor_agent` | BASE, AUDIT_JSON, RESTART_LOG | PASS |
+  144: | E - Ordini | ✅ PASS | Ciclo vita completo, risk_manager allineato |
+  145: | F - Recupero | ✅ PASS | Stato persistito, supervisor blocca su loss/drawdown |
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0811_VERIFICA_83_TEST.md
+  57: | Supervisor freschezza | Scenario C | SA_fresh_* | punto 6 |
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0811_SICUREZZA_PERCORSI.md
+  15: | supervisor_agent.py | SÌ | candidate |
+  16: | risk_manager.py | SÌ | candidate |
+  17: | technical_agent.py | SÌ | candidate |
+  19: | news_agent.py | SÌ | candidate |
+  40: | risk_manager.py | 8,9 | MT4 account.json, orders.json | LETTURA |
+  41: | supervisor_agent.py | 19,29 | MT4 account.json, orders.json | LETTURA |
+  43: | technical_agent.py | 16 | MT4 volume_data.json | LETTURA |
+  92: - `orchestrator`/`risk_manager`/`supervisor`: try/except con fallback.
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_D_DECISIONI_ESECUZIONE.md
+  17: | news_agent | Investing.com RSS (rete) | `news_context.txt` | 600s | Sentiment positivo/negativo/neutro da keyword |
+  21: | technical_agent | yfinance EURUSD=X 15m (rete) + `volume_data.json` | `technical_context.txt` | 900s | EMA9/21, RSI, ADX, OBV, Bollinger, ATR, direzione LONG/SHORT/STAND_ASIDE |
+  30: **Problema**: 3 dei 5 segnali usati da orchestrator (news, cycle, experience) scrivono in percorso diverso da quello letto da orchestrator (vedi Anomalia B2, B3, B4 in AUDIT_0730_B
+  55: - Output di news_agent, cycle_agent, reflection_agent (scrivono in percorso diverso).
+  100: 16. `risk_manager.get_risk_decision()` — drawdown, side limit, margin, daily loss (riga 873)
+  111: - news_agent, cycle_agent, reflection_agent: scrivono in percorso diverso, quindi i loro risultati NON arrivano a orchestrator (rotture B2, B3, B4).
+  113: - technical_agent: peso 0, solo log.
+  134: | Risk drawdown | risk_manager.py:53-65 | drawdown >= max_drawdown_pct | halt |
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_FASE2_COMUNICAZIONI.md
+  6: DATI (agenti contesto) → AGENTI → ORCHESTRATOR → GESTIONE DINAMICA (risk_manager) → SUPERVISOR → BRIDGE (EA MT4)
+  16: | `news_context.txt` (sentiment macro) | news_agent | `~/AI_Trading/news_context.txt` (= `/home/carlo/AI_Trading/`) | orchestrator `get_signal()` | `/home/carlo/Progetti/AI_Trading
+  21: | `technical_context.txt` | technical_agent | `/home/carlo/Progetti/AI_Trading/technical_context.txt` | orchestrator (`get_technical_trend`, `get_rsi`, filtri) e trigger_engine | s
+  24: | `account.json` (telemetria conto) | EA MT4 (OnTimer, 5s) | MT4 Files `account.json` | orchestrator `count_open_orders`, risk_manager, supervisor | MT4 Files `account.json` | OK (
+  25: | `orders.json` (stato ordini) | NESSUNO (EA `UpdateOrdersFile()` vuoto) | — | orchestrator `count_open_orders`, `get_open_order`, `get_asymmetric_thresholds`; risk_manager `check_
+  43: ### Rottura B: news_context.txt (news_agent → orchestrator)
+  44: `news_agent.py` riga 9: `CONTEXT_PATH = os.path.expanduser("~/AI_Trading/news_context.txt")` → `/home/carlo/AI_Trading/news_context.txt`.
+  46: **Effetto**: il sentiment news scritto da news_agent non è letto dall'orchestrator. Il segnale news resta a 0.0 (confermato da `decision_log.jsonl`: `news` varia ma solo perché orc
+
+/home/carlo/Progetti/AI_Trading_candidate/PIANO_GENERALE_RIPRISTINO_AI_TRADING.md
+  61: - `supervisor_agent.py` (supervisione, 12547 byte)
+  62: - `risk_manager.py` (gestione rischio, 4393 byte)
+  65: - `news_agent.py` (sentiment news, 3712 byte)
+  66: - `social_agent.py` / `social_scout.py` (sentiment social, 3497/3299 byte)
+  69: - `technical_agent.py` (EMA/RSI/ADX/OBV, 7606 byte)
+  106: | **08.05** | Supervisor e controllo output CR6 | 08.01, 08.04 | **COMPLETATO** |
+  132: - Supervisor distingue: vivo / morto / output fermo
+  144: 6. ✅ CR6: Supervisor verifica freschezza output per agente
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0740_REVISIONE_PIANO_CR1.md
+  6: Vincoli rispettati: nessun codice modificato, nessuna configurazione creata, nessun agente/test/processo eseguito, nessun servizio/MT4/EA/Orchestrator/Supervisor/start_all, nessun 
+  22: | news_agent.py | 9 | B1 hardcoded |
+  25: | technical_agent.py | 13 (+15 MT4) | B2 hardcoded |
+  30: | risk_manager.py | 6 (+7,97 MT4) | B2 hardcoded |
+  31: | supervisor_agent.py | 14,19,60-74,192 (+18,28 MT4) | B2 hardcoded |
+  128: - **File interessati (12 + 1):** news_agent.py, cycle_agent.py, reflection_agent.py, technical_agent.py, volume_agent.py, social_agent.py, event_risk.py, orchestrator.py, risk_mana
+  129: - **Ordine modifiche:** 1) backup+md5; 2) `config.json`; 3) trigger_engine guardia; 4) news; 5) cycle; 6) technical; 7) volume; 8) social; 9) event_risk; 10) reflection; 11) orches
+
+/home/carlo/Progetti/AI_Trading_candidate/HANDOFF.md
+  17: - supervisor: processo zombie, venv path sbagliato.
+  27: O3 - Supervisor v2. Legge tmux, riavvia critici, audit_status.json ogni 300s.
+  49: - **news**: ORFANO. news_agent scrive solo /tmp/news_score.txt. SOSPESO.
+  135: - news_agent.py fermo 2026-09-05. Scriveva solo /tmp/news_score.txt.
+  141: **news_agent.py v2** (113 righe):
+  147: - md5 news_agent.py = d5b5c99630b8ac0512a9b9440a4edc46
+  148: - Backup: news_agent.py.pre_o10.
+  157: - news_agent v2: "news: 10 titoli (4 macro), sentiment=positivo".
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0739_ISOLAMENTO_REALE_CR1.md
+  6: Vincoli rispettati: nessun file di progetto modificato/creato/copiato/cancellato (solo il presente rapporto), nessun agente/funzione/test/processo eseguito, nessun MT4/EA/Orchestra
+  17: **Tutti gli altri** (news, cycle, technical, volume, social, event_risk, reflection, orchestrator, risk_manager, supervisor, start_all) usano **path assoluti hardcoded** (letterali
+  25: | news_agent | — | B1 `/home/carlo/AI_Trading/news_context.txt` (hardcoded r.9) | NO (no env) | scrive B1 (root, fail) | **NO** |
+  27: | technical_agent | MT4 `volume_data.json` (r.15) | B2 `/home/carlo/Progetti/AI_Trading/technical_context.txt` (r.13) | NO | scrive B2 originale | **NO** |
+  71: | T6 | start_all/supervisor | NESSUNA | non serve | nessuno | **SÌ** |
+  91: - **MT4** `/home/carlo/Scrivania/XM MT4/MQL4/Files/`: `volume_data.json`, `orders.json`, `account.json` — hardcoded in technical/volume/orchestrator/risk_manager/supervisor/reflect
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0733_PREPARAZIONE_CR1.md
+  17: | B1 | `/home/carlo/AI_Trading/` (home) | news_agent, cycle_agent, reflection_agent, experience_agent |
+  18: | B2 | `/home/carlo/Progetti/AI_Trading/` (ORIGINALE) | technical_agent, volume_agent, social_agent, event_risk, orchestrator (letture), supervisor, risk_manager, forecast, news_se
+  20: | MT4 | `/home/carlo/Scrivania/XM MT4/MQL4/Files/` | orchestrator, risk_manager, supervisor, reflection, technical_agent, volume_agent, trigger_engine (allineati) |
+  35: | W1 | news_agent.py | `save_context()` | 9 (cost), 79/92 (open) | `~/AI_Trading/news_context.txt` → `/home/carlo/AI_Trading/news_context.txt` | orchestrator | `/home/carlo/AI_Trad
+  40: | W6 | technical_agent.py | `process()` | 13 (cost), 189 (open) | `/home/carlo/Progetti/AI_Trading/technical_context.txt` | orchestrator | B2 (ORIGINALE) | orchestrator r.92,106,22
+  57: report_agent.py r.4 (B2/docs), scouting_agent.py r.7 (B2/docs), strategy_validator.py r.5,6 (B2/strategie_*), scout_github/hf/arxiv (B2/docs/SCOUT_*), social_scout.py r.8,9 (B2/soc
+  100: orders.json, account.json, sl_commands.json, open_time.json, volume_data.json, ea_params.json, max_orders.txt: usati con lo stesso path da orchestrator, risk_manager, supervisor, r
+  106: - **Assoluti hardcoded:** orchestrator (tutti i letterali B2 e MT4), technical_agent r.13, volume_agent r.6,7, event_risk r.8, forecast r.8, market_anomaly r.7,8, signal_observer r
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0738_SICUREZZA_TEST_CR1.md
+  6: Vincoli rispettati: nessun file di progetto modificato/creato (solo il presente rapporto), nessun agente/processo eseguito, nessun MT4/EA/Orchestrator/Supervisor/start_all, nessun 
+  14: | news_agent | `save_context()` r.74-98 | — | `CONTEXT_PATH` r.79,92 (B1→B3) | SÌ `requests.get` investing r.40 | NO |
+  16: | technical_agent | `process()` r.174-208 | `VOLUME_JSON` MT4 r.20 | `CONTEXT_PATH` r.189 (B2→B3) | SÌ `yf.download` r.176 | NO |
+  63: | T6 | grep start_all/supervisor | NESSUNA | NO | NO |
+  91: | T6 | start_all/supervisor | — | NO | — | NO | lettura |
+  98: ## 8. RISK_MANAGER — SOLO B3
+  100: `risk_manager.py`:
+  104: - **Sì:** dopo cambio r.6, risk_manager usa esclusivamente B3 per i dati di progetto; i path MT4 restano esterni (non originale progetto). `load_config()` ha try/except default → n
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0806_CR3_ORDINI_STORICO.md
+  16: Questo significava che l'EA non scriveva mai `orders.json`. Gli agenti Python (orchestrator, risk_manager, supervisor, reflection, web_app, nzt_agent) leggevano un file vuoto/inesi
+  97: - **risk_manager.py**: `check_side_limit()`, consecutive losses → query via `OrdersManager`
+  98: - **supervisor_agent.py**: `check_financial_limits()`, `_diagnose_consecutive_losses()` → dati affidabili
+  153: **Prossimo step**: 08.07 - Integrazione componenti (orchestrator + risk_manager + supervisor + trigger_engine con dati reali)
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0805_CR6_SUPERVISOR.md
+  1: # AUDIT 08.05 - CR6: SUPERVISOR E CONTROLLO OUTPUT
+  7: Rendere il Supervisor capace di verificare il funzionamento reale degli agenti (non solo presenza processi), controllando freschezza e validità degli output.
+  10: - `supervisor_agent.py` (backup: `supervisor_agent.py.pre_0805`)
+  24: | news_agent | news_context.txt | 900s | Sì |
+  28: | technical_agent | technical_context.txt | 1800s | No |
+  79: "news_agent": {
+  85: "critical": {"news_agent": "healthy", ...},
+  93: ### Unitari (test_supervisor_logic.py)
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0812A_ANALISI_TECNICA.md
+  16: | Supervisor | `AUDIT_0811_SUPERVISOR.md`, `supervisor_agent.py` |
+  111: ## FASE C — Supervisor
+  114: `AUDIT_0811_SUPERVISOR.md`: `{}` e "nessuna notizia" → `healthy` (falso PASS). `check_output_freshness` controlla solo presenza/dimensione/età/parsing JSON.
+  233: 1. **08.12-B** — Validazione semantica Supervisor (solo Python, basso rischio).
+  260: | C (supervisor) | FAIL + NOT TESTED (proposta) |
+
+/home/carlo/Progetti/AI_Trading_candidate/test_0808_unit.py
+  126: # risk_manager
+  128: def test_risk_manager():
+  129: import risk_manager as rm
+  196: # supervisor_agent
+  198: def test_supervisor():
+  199: import supervisor_agent as sa
+  397: import risk_manager as rm
+  398: import supervisor_agent as sa
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0811_RAPPORTO_COMPLESSIVO.md
+  19: | F | Supervisor | FAIL | AUDIT_0811_SUPERVISOR.md |
+  29: | FAIL | 4 | race condition, pesi, gap semantico supervisor, scrittura EA non atomica |
+  50: ### 3.3 Gap semantico Supervisor (MEDIA)
+  82: 2. Decisioni su dati formalmente validi ma insufficienti (gap supervisor).
+  93: 3. **MEDIA** — Aggiungere validazione semantica Supervisor.
+  103: - Validazione semantica Supervisor.
+  116: In alternativa, se non si vuole toccare MQL4: **08.12 — Validazione Semantica Supervisor** (solo Python).
+  136: **08.11 COMPLETATO**. 4 problemi dimostrati (race condition, pesi, gap supervisor, scrittura EA non atomica). 1 INCONCLUSIVE (experience). 18 NOT TESTED (agenti). 5 BLOCKED (MT4/se
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_C_OROLOGIO.md
+  20: | technical_agent | `technical_agent.py` | `datetime.now().isoformat()` | Ora locale, senza fuso | 190 |
+  21: | technical_agent | `technical_agent.py` | `time.sleep(900)` | intervallo ciclo | 213 |
+  25: | news_agent | `news_agent.py` | `time.ctime()` | Ora locale stringa | 80, 93 |
+  26: | news_agent | `news_agent.py` | `time.sleep(600)` | intervallo ciclo | 106 |
+  31: | risk_manager | `risk_manager.py` | nessuno | — | — |
+  32: | supervisor | `supervisor_agent.py` | `datetime.now().strftime` / `datetime.now().isoformat()` | Ora locale, senza fuso | 80, 209, 226 |
+  33: | supervisor | `supervisor_agent.py` | `time.sleep(300)` | intervallo ciclo | 291 |
+  61: 2. **Ora locale senza fuso**: `datetime.now()` / `time.ctime()` / `time.time()` — technical_agent, volume_agent, news_agent, social_agent, cycle_agent, supervisor, reflection, sign
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0731_VERIFICA_CAUSE_RADICE.md
+  6: Fonti esaminate: codice sorgente effettivo della sandbox (orchestrator.py, supervisor_agent.py, trigger_engine.py, risk_manager.py, AI_BRIDGE_EA.mq4, decision_log.jsonl) e rapporti
+  101: | news_agent | `~/AI_Trading/news_context.txt` | `/home/carlo/Progetti/AI_Trading/news_context.txt` (riga 310) | ROTTO |
+  121: 2. **`news_context.txt`**: news_agent scrive `~/AI_Trading/`, orchestrator legge `/home/carlo/Progetti/AI_Trading/` (riga 310).
+  127: 5. **Radici progetto duali**: `/home/carlo/AI_Trading` (news_agent, cycle_agent, reflection_agent per audit) vs `/home/carlo/Progetti/AI_Trading` (orchestrator, trigger_engine, sup
+  162: 2. **Ora locale senza fuso**: `datetime.now()` — orchestrator `write_decision` (riga 673), `check_time_stop` (riga 451); technical_agent, volume_agent, news_agent, social_agent, cy
+  177: ## 9. VERIFICA PUNTO 9 — SUPERVISOR CONTROLLA RISULTATI O SOLO PRESENZA PROCESSI?
+  181: `supervisor_agent.agent_alive()` (righe 83-99) esegue `ps -eo comm,args` e verifica che esista un processo `python3` con il nome dello script negli argomenti. Non verifica:
+  186: **Prova nel codice:** `supervisor_agent.py:83-99`. La funzione controlla solo `parts[0] in ("python3", "python") and script in parts[1]`.
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0802_COMUNICAZIONI_AGENTI.md
+  20: | `news_context.txt` | `news_agent.py` | `~/AI_Trading/news_context.txt` | `BASE/news_context.txt` | `os.path.join(BASE, 'news_context.txt')` | ✅ |
+  23: | `social_context.txt` | `social_scout.py` | `BASE/social_context.txt` | `BASE/social_context.txt` | — | ✅ |
+  26: | `technical_context.txt` | `technical_agent.py` | `BASE/technical_context.txt` | `BASE/technical_context.txt` | `os.path.join(BASE, 'technical_context.txt')` | ✅ |
+  37: | `news_agent.py` | `CONTEXT_PATH` da `expanduser("~/AI_Trading/...")` a `os.path.join(BASE, "...")` | 9, 80, 93 |
+  51: news_agent.py       OK
+  74: | `/home/carlo/Scrivania/XM MT4/MQL4/Files/` | orchestrator, trigger_engine, volume_agent, technical_agent, risk_manager, supervisor_agent, reflection_agent | File MT4 reali (accou
+  75: | `/home/carlo/AI_Trading_Agents/venv/bin/python3` | supervisor_agent (START_COMMANDS), web_app.py | Python venv di produzione |
+  84: | CR1 parziale | news_agent scriveva in `~/AI_Trading/` | Ora usa `BASE/news_context.txt` |
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0812B_CORREZIONE_GESTIONE_ORDINI.md
+  4: **Incarico**: 08.12-B — Correzione race condition EA/Python + validazione semantica Supervisor
+  33: | `supervisor_agent.py` | Aggiunta `check_output_semantics` + `insufficient_output` in agent_status/blocco | `.pre_0812b` |
+  35: | `test_0812b_supervisor.py` | NUOVO (8 test) | — |
+  47: | `supervisor_agent.py.pre_0812b` | (backup creato) |
+  71: ### 4.2 Test Supervisor semantico (test_0812b_supervisor.py) — 8/8 PASS
+  102: - Falsi `healthy` Supervisor: corretti (insufficient_output per `{}` / contenuto insufficiente).
+  120: - **Gap procedurale**: `supervisor_agent.py` non backuppato prima della modifica. Recupero: ricostruito l'originale invertendo le aggiunte (MD5 `a0c0d3b6...` identico al baseline) 
+  129: | Supervisor semantico | PASS (8/8) |
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0804_CR5_OROLOGIO_UTC.md
+  14: | supervisor_agent.py | supervisor_agent.py.pre_0804 | 3 fix: log timestamp UTC, write_alert timestamp UTC, write_audit timestamp UTC |
+  17: | news_agent.py | news_agent.py.pre_0804 | 2 fix: import timezone, 2x ctime → UTC strftime |
+  18: | technical_agent.py | technical_agent.py.pre_0804 | 2 fix: import timezone, isoformat UTC |
+  32: | social_scout.py | social_scout.py.pre_0804 | 2 fix: import timezone, Updated UTC isoformat |
+  61: ✅ **COMPLETATO** - Pronto per 08.05 (CR6: Supervisor e controllo output)
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0822_CHIUSURA_CICLO_OPERATIVO.md
+  27: | social_scout | `social_scout.py` | Cron | `*/30 * * * *` | No | No | Sì | Sì (idem) |
+  60: #### social_scout
+  61: - **Appartenenza al progetto**: Sì (`social_scout.py`)
+  84: - **Dipendenze**: Legge `news_context.txt` (prodotto da `news_agent`)
+  92: - **Esternamente gestiti**: 4 (controllo_remoto via systemd, report_agent/forecast_agent/social_scout via cron)
+  105: | ACTIVE | Componente essenziali operativi + Supervisor funzionante | `ai_workforce` e `supervisor` attivi dopo AVVIA/RESET |
+  119: `AVVIA` dichiara ACTIVE solo se `ai_workforce` e `supervisor` sono attivi dopo `start_all.sh`.
+  125: Gli agenti cron-scheduled (`report_agent`, `forecast_agent`, `social_scout`) e gli agenti tmux (`scouting_agent`, `scout_github`, `scout_hf`, `scout_arxiv`) possono restare inattiv
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0819_CONTROLLO_CICLO_OPERATIVO.md
+  45: | `SPEGNI` | Ferma supervisor, agenti, ai_workforce, web_app; pulizia orfani; stato OFF | OFF |
+
+/home/carlo/Progetti/AI_Trading_candidate/test_0810_collaudo.py
+  46: import risk_manager as rm
+  47: import supervisor_agent as sa
+  94: # --- 6. Supervisor: freschezza output healthy ---
+  100: record("6_supervisor_freshness", "PASS" if st == "healthy" else "FAIL", st)
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0818_MAPPATURA_AGENTI_E_CONTROLLI.md
+  14: | # | Nome | Funzione effettiva | File principale | Modalità esecuzione | Dipendenze | Dati letti | Dati scritti | Controllo Supervisor | Come si ferma | Se si blocca |
+  16: | 1 | `ai_workforce` | Orchestratore centrale. Loop principale: legge segnali, filtri, rischio, invia comandi a MT4 via AI_BRIDGE_CMD.txt. | `orchestrator.py` | Continuo (loop ogni
+  17: | 2 | `supervisor` | Supervisione agenti + limiti finanziari. Controlla processi vivi, PNL giornaliero, drawdown, 3 loss consecutive. Può killare orchestrator. | `supervisor_agent.
+  18: | 3 | `news_agent` | Legge RSS Investing.com, filtra keyword macro, calcola sentiment. Scrive news_context.txt. | `news_agent.py` | Continuo (loop ogni 600s) | rete Internet (RSS) 
+  19: | 4 | `social_agent` | Legge RSS Google News (forex/trump/tiktok), calcola sentiment social + intensità. Scrive social_context.txt. | `social_agent.py` | Continuo (loop ogni 600s) 
+  20: | 5 | `cycle_agent` | Analisi stagionale prezzo EURUSD per mese (5 anni). Scrive cycles_context.txt. | `cycle_agent.py` | Continuo (loop ogni 86400s = 1 giorno) | yfinance | yfinan
+  29: | 14 | `technical_agent` | Calcola EMA, RSI, ADX, OBV, Bollinger, ATR da yfinance. Scrive technical_context.txt. | `technical_agent.py` | Continuo (loop ogni 900s) | yfinance, volu
+  43: | `social_scout` | Sentiment EURUSD da Reddit via agent-reach. Scrive social_context.txt. | `social_scout.py` | Cron | Cron ogni 30 minuti | Programmato |
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0800_CLONAZIONE_SANDBOX.md
+  79: | `/home/carlo/Scrivania/XM MT4/MQL4/Files/` | MT4 Files | `orchestrator.py`, `trigger_engine.py`, `volume_agent.py`, `technical_agent.py`, `risk_manager.py`, `supervisor_agent.py`
+  80: | `/home/carlo/AI_Trading_Agents/venv/bin/python3` | Python Venv | `supervisor_agent.py`, `web_app.py` (START_COMMANDS) |
+  88: - `supervisor_agent.py` — `BASE`, `START_COMMANDS`
+  92: - `social_scout.py` — `BASE`, `AGENT_REACH_*`
+  96: - `forecast_agent.py`, `report_agent.py`, `volume_agent.py`, `news_sentiment.py`, `risk_manager.py`, `signal_observer_agent.py`, `market_anomaly_agent.py`, `technical_agent.py`, `e
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0735_DETTAGLI_CR1.md
+  14: | 1 | news_agent | news_agent.py |
+  17: | 4 | technical_agent | technical_agent.py |
+  31: | news_agent | r.9 | B1 `/home/carlo/AI_Trading/news_context.txt` | `/home/carlo/Progetti/AI_Trading_sandbox/news_context.txt` |
+  35: | technical_agent | r.13 | B2 `/home/carlo/Progetti/AI_Trading/technical_context.txt` | `/home/carlo/Progetti/AI_Trading_sandbox/technical_context.txt` |
+  51: | supervisor (supervisor_agent.py) | Supervisione (r.14 BASE, r.19 RISK_CONFIG, r.60-74 START_COMMANDS, r.192) | B2 `/home/carlo/Progetti/AI_Trading` | B3 `/home/carlo/Progetti/AI_
+  73: | T6 | Avvio/Supervisor stessa root | `grep "cd /home/carlo/Progetti/AI_Trading\b" start_all.sh supervisor_agent.py` | Nessun `cd` a B2; BASE=B3 |
+  102: 1. news_agent.py
+  106: 5. technical_agent.py
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0817_VERIFICA_AGENTI_ARRESTO.md
+  22: | 2 | `supervisor` | Supervisione output e limiti finanziari | ARRESTATO | 3107 | Ogni 300s | Launcher `start_all.sh` | 1 dic 16:40:57 | Tutti i critici attivi, nessuna azione | Ne
+  23: | 3 | `news_agent` | Sentiment news | ARRESTATO | 3110 | Ciclico continuo | Launcher `start_all.sh` | 1 dic 16:15 | 10 titoli (9 macro), sentiment=positivo | Nessuno |
+  31: | 11 | `technical_agent` | EMA/RSI/ADX/OBV | ARRESTATO | 3162 | Ciclico continuo | Launcher `start_all.sh` | 1 dic 16:19 | STAND_ASIDE (RSI 32.65, ADX 43.92) | Nessuno |
+  81: | Crontab social_scout | `python3 social_scout.py` ogni 30 min | Sì | Documentato, non disabilitato |
+  106: 1. **Ferma `supervisor`** (prima degli altri, per evitare riavvii dell'orchestrator): `tmux kill-session -t supervisor`
+  107: 2. **Ferma tutte le sessioni agente** (tranne `ai_workforce`): `tmux kill-session -t <nome>` per news_agent, social_agent, cycle_agent, volume_agent, experience_agent, market_anoma
+  120: | supervisor | supervisor_agent.py | 3107 | Arrestato |
+  121: | news_agent | news_agent.py | 3110 | Arrestato |
+
+/home/carlo/Progetti/AI_Trading_candidate/risk_manager.py
+  2: """risk_manager.py - Calcola size e verifica limiti (P044)."""
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0737_PREPARAZIONE_SICURA_CR1.md
+  6: Vincoli rispettati: nessun file di progetto modificato/creato (solo il presente rapporto), nessun agente eseguito, nessun Orchestrator/Supervisor/start_all avviato, nessun MT4, nes
+  39: - **RILEVANTE per catena decisionale:** `risk_manager.py` r.6 `CONFIG_PATH=/home/carlo/Progetti/AI_Trading/config/risk_budget.json` (importato da orchestrator r.4, usato in `get_ri
+  40: - **Orfani/non catena decisionale (B2, non letti da orchestrator):** news_sentiment.py r.6,7; forecast_agent.py r.8; market_anomaly_agent.py r.7,8; signal_observer_agent.py r.6,7,8
+  42: - **start_all e Supervisor possono usare B3 senza dipendere da B2?**
+  44: - supervisor_agent.py: dopo cambio BASE (r.14), RISK_CONFIG (r.19), START_COMMANDS (r.60-74), r.192 → B3, nessuna dipendenza B2. `PY` venv (r.31) è esterno al progetto, non B2.
+  73: | T1 | news_agent.save_context(); cycle_agent.analyze_cycles(); technical_agent.process(); volume_agent.process(); social_agent.save_context(); event_risk.main() | B3/*_context.txt
+  89: 1. **Backup:** md5 + `cp -p` di tutti i file da modificare (10 + risk_manager) e degli storici B3 (`trading_memory.md`, `decision_log.jsonl`).
+  91: 3. **Modifica un solo componente** (es. news_agent.py r.9 → B3).
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0814_INDAGINE_SESSIONI_E_RECUPERO.md
+  19: | 2 | `supervisor` | 30 Nov 14:32:43 | `python3 supervisor_agent.py` | `/home/carlo/Progetti/AI_Trading` | SÌ | 3107 |
+  20: | 3 | `news_agent` | 30 Nov 14:32:43 | `python3 news_agent.py` | `/home/carlo/Progetti/AI_Trading` | SÌ | 3110 |
+  28: | 11 | `technical_agent` | 30 Nov 14:32:43 | `python3 technical_agent.py` | `/home/carlo/Progetti/AI_Trading` | SÌ | 3162 |
+  36: Tutti i processi discendono da `tmux new-session -d -s ai_workforce` (PID 3099, avviato 30 Nov 14:32:43). Il processo `supervisor_agent.py` è un figlio diretto della stessa session
+  45: | `audit_status.json` | 764 byte | 1 dic 2026 16:15 | Scrittura recente (supervisor) |
+  47: | `social_scout.log` | 4.785 byte | 11 nov 2026 | Non recente |
+  63: Nessuna delle 13 sessioni è collegata a Kilo. Sono tutte sessioni di produzione del sistema AI Trading (orchestrator, supervisor, agenti specialistici, web app) avviate il 30 Novem
+  116: | `supervisor_agent.py` backup | Piano dice backup obbligatorio (D3) | Rapporto 08.12-B §7 ammette gap: backup non fatto prima della modifica | **DIVERGENZA** (procedurale) |
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0816_AUDIT_AVVIO_MT4_TMUX.md
+  153: | 2 | `supervisor` | supervisor_agent.py | 3107 | Attivo | audit_status.json (16:20) |
+  154: | 3 | `news_agent` | news_agent.py | 3110 | Attivo | news_context.txt (16:15) |
+  162: | 11 | `technical_agent` | technical_agent.py | 3162 | Attivo | technical_context.txt (16:19) |
+  168: **Log in `/home/carlo/`**: scritture attive fino a 1 dic 16:35 (supervisor.log, ai_workforce.log, volume_agent.log).
+  188: Tutti i componenti (EA MT4, orchestrator, supervisor, risk_manager) leggono/scrivono gli stessi file:
+  192: | `account.json` | EA MT4 (WriteAccountFile) | orchestrator, supervisor | Stato conto (balance, equity, login, server) |
+  193: | `orders.json` | EA MT4 (UpdateOrdersFile) | orchestrator, supervisor, risk_manager | Storico e ordini aperti/chiusi |
+  198: | `sl_commands.json` | Python (risk_manager) | EA MT4 (ApplySLModifications) | Modifiche Stop Loss |
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0811_SUPERVISOR.md
+  1: # AUDIT 08.11 — Supervisor Agent
+  32: **Il Supervisor controlla SOLO la validità FORMALE** (presenza, dimensione, età, parsing JSON), **NON la qualità SEMANTICA** del contenuto.
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_B_COMUNICAZIONI.md
+  21: | orders.json | EA MT4 (documentato, ma `UpdateOrdersFile()` vuoto nel .mq4 sandbox) | orchestrator, risk_manager, reflection_agent, supervisor | MT4 Files `orders.json` | JSON lis
+  22: | account.json | EA MT4 (OnTimer, 5s) | orchestrator, risk_manager, supervisor, web_app | MT4 Files `account.json` | JSON conto |
+  23: | volume_data.json | EA MT4 (OnTimer, 5s) | trigger_engine, volume_agent, technical_agent | MT4 Files `volume_data.json` | JSON `{volume, price}` |
+  32: | news_context.txt | news_agent.py | orchestrator.py (`get_signal`) | `~/AI_Trading/news_context.txt` (news_agent) vs `/home/carlo/Progetti/AI_Trading/news_context.txt` (orchestrat
+  36: | technical_context.txt | technical_agent.py | orchestrator (filtri, trigger_engine) | `/home/carlo/Progetti/AI_Trading/technical_context.txt` | 900s |
+  51: | audit_status.json | supervisor_agent.py (`write_audit`) | nessuno lettore attivo nel codice sandbox | `~/Progetti/AI_Trading/audit_status.json` | 300s |
+  52: | ALERT.md | supervisor_agent.py (`write_alert`) | nessuno (letto manualmente) | `~/Progetti/AI_Trading/docs/ALERT.md` | evento blocco |
+  53: | restart_log.json | supervisor_agent.py (storico v3, ora dismesso) | nessuno | `~/Progetti/AI_Trading/restart_log.json` | evento |
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_RECUPERO_AUDIT_POST_BLOCCO.md
+  44: | Sessioni tmux attive | RILEVATE | 13 sessioni tmux (ai_workforce, supervisor, agenti vari) in esecuzione da 2026-11-30, ma puntano a `/home/carlo/Progetti/AI_Trading/` (progetto 
+  45: | Processi orchestrator/supervisor | ATTIVI | PID 3102 (orchestrator), PID 3107 (supervisor) in esecuzione su `/home/carlo/Progetti/AI_Trating/` (originale). |
+  56: | `supervisor_agent.py` | MODIFICATO | `.pre_0812b` (backup creato, MD5 non riportato nel rapporto) | Aggiunta `check_output_semantics` + `insufficient_output`. Gap procedurale: ba
+  60: | `test_0812b_supervisor.py` | NUOVO | — | 8 test supervisor semantico. |
+  81: | A2 | Sessioni tmux su progetto originale | MEDIA | 13 sessioni tmux attive da 2026-11-30 puntano a `/home/carlo/Progetti/AI_Trading/` (originale), non al candidato. Processi orch
+  82: | A3 | `supervisor_agent.py` senza backup prima modifica | MEDIA | Rapporto 08.12-B §7: backup non eseguito prima della modifica; ricostruito dopo invertendo le aggiunte. Nessun ri
+  129: | `test_0812b_supervisor.py` | 8/8 PASS | RAPPORTO_0813, RAPPORTO_0812B |
+  160: | P6 | `supervisor_agent.py` modificato senza backup iniziale | GAP PROCEDURALE | Rapporto 08.12-B §7 ammette il gap; backup ricostruito dopo |
+
+/home/carlo/Progetti/AI_Trading_candidate/orchestrator.py
+  4: import risk_manager
+  847: risk = risk_manager.get_risk_decision(float(atr), action)
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0832_RICOSTRUZIONE_COMPLETA_AI_TRADING.md
+  16: **Verdetto sintetico:** La candidata è un rifacimento dell'originale con isolamento percorsi (env `AI_TRADING_BASE`), coda comandi affidabile (`command_queue.py`, 08.12-B) e superv
+  29: | `risk_manager.py` | 141 | Calcolo size, drawdown, margine, loss giornaliera |
+  30: | `supervisor_agent.py` | 613 | Supervisione agenti, output freshness, blocco finanziario |
+  35: | `news_agent.py`, `social_agent.py`, `cycle_agent.py`, `volume_agent.py`, `technical_agent.py` | ~ | Agenti contesto |
+  52: Stessa struttura logica della candidata ma con percorsi hardcoded (`/home/carlo/Progetti/AI_Trading`, `~/Progetti/AI_Trading`), senza `command_queue.py` (scrittura diretta `AI_BRID
+  74: 1abd3d2 Fix: percorsi aggiornati in supervisor_agent.py
+  101: ## 4. ORGANIGRAMMA EFFETTIVO (candidata, supervisor_agent.py:40-159)
+  103: `supervisor_agent.py` definisce `AGENT_OUTPUTS` con 20 agenti. Critici (4): `ai_workforce`, `trigger_engine`, `news_agent`, `social_agent`. Non critici (16): `cycle_agent`, `volume
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_FASE3_OROLOGIO.md
+  9: | technical_agent | `technical_agent.py` | `datetime.now().isoformat()` (riga 190) | Ora locale, senza fuso | Senza fuso orario. |
+  11: | news_agent | `news_agent.py` | `time.ctime()` (righe 80, 93) | Ora locale, stringa leggibile | Senza fuso. |
+  14: | risk_manager | `risk_manager.py` | nessun orologio (usa solo dati account) | — | — |
+  15: | supervisor | `supervisor_agent.py` | `datetime.now().strftime` (riga 80), `datetime.now().isoformat()` (righe 209, 226) | Ora locale, senza fuso | Senza fuso. |
+  31: 2. `datetime.now()` / `time.ctime()` / `time.time()` — ora locale del sistema, SENZA fuso (technical_agent, volume_agent, news_agent, social_agent, cycle_agent, supervisor, reflect
+  38: - `technical_agent`, `news_agent`, `social_agent`, `cycle_agent`, `supervisor`, `reflection`, `signal_observer`, `market_anomaly` usano ora locale senza fuso. Se il sistema cambia 
+  50: 3. `supervisor.check_financial_limits()`: usa `balance` vs `equity` per perdita giornaliera, non un timestamp di inizio giornata. Non c'è nozione di "giorno di trading" coerente co
+  59: | Raccolta dati mercato (yfinance / technical_agent) | 900s (tecnico) / 60s (volume) / 15s (trigger) | fino a 15 min (tecnico) |
+
+/home/carlo/Progetti/AI_Trading_candidate/web_app.py
+  35: "news_agent":          "Analizza notizie macro.",
+  40: "supervisor":          "Supervisiona l'orchestrazione degli agenti.",
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_E_DIAGNOSI_FINALE.md
+  24: La catena logica è: DATI (agenti contesto) → AGENTI → ORCHESTRATOR → GESTIONE DINAMICA (risk_manager) → SUPERVISOR → BRIDGE (EA MT4).
+  27: - `news_agent`, `cycle_agent`, `reflection_agent` scrivono in `/home/carlo/AI_Trading/`;
+  39: - **news_agent, social_agent, cycle_agent, volume_agent, technical_agent**: scrivono file di contesto, ma orchestrator ne legge solo social e volume sul percorso corretto; news, cy
+  42: - **risk_manager**: calcola lots e halt correttamente se riceve dati, ma riceve `orders.json` assente e `account.json` non verificabile.
+  43: - **supervisor**: controlla processi vivi e limiti finanziari, ma non verifica freschezza né correttezza delle comunicazioni.
+  70: - `news_context.txt` (news_agent → orchestrator): ROTTO (path diversi).
+  77: - `audit_status.json`: prodotto dal supervisor, non letto da nessun componente attivo.
+  118: ## 8. SUPERVISOR: RILEVA REALMENTE LE ANOMALIE?
+
+/home/carlo/Progetti/AI_Trading_candidate/INVENTORY_SANDBOX.md
+  13: | news_agent.py | /home/carlo/Progetti/AI_Trading_sandbox/news_agent.py |
+  17: | supervisor_agent.py | /home/carlo/Progetti/AI_Trading_sandbox/supervisor_agent.py |
+  30: | technical_agent.py | /home/carlo/Progetti/AI_Trading_sandbox/technical_agent.py |
+  34: | social_scout.py | /home/carlo/Progetti/AI_Trading_sandbox/social_scout.py |
+  45: | risk_manager.py | /home/carlo/Progetti/AI_Trading_sandbox/risk_manager.py |
+  93: "news_agent", "nzt_agent", "signal_observer", "social_agent",
+  94: "strategy_validator", "supervisor", "volume_agent"
+  153: import risk_manager
+
+/home/carlo/Progetti/AI_Trading_candidate/supervisor_agent.py
+  3: Supervisor Agent - v5 (CR6: Output Freshness Verification, 2026-12-01)
+  53: "news_agent": {
+  77: "technical_agent": {
+  167: "supervisor":       f"tmux new-session -d -s supervisor 'cd {BASE} && {PY} supervisor_agent.py > /home/carlo/supervisor.log 2>&1'",
+  168: "news_agent":       f"tmux new-session -d -s news_agent 'cd {BASE} && {PY} news_agent.py > /home/carlo/news_agent.log 2>&1'",
+  179: "technical_agent":  f"tmux new-session -d -s technical_agent 'cd {BASE} && {PY} technical_agent.py > /home/carlo/technical_agent.log 2>&1'",
+  438: log("[KILL] Orchestratore bloccato dal supervisore per limiti finanziari.")
+  486: f.write(f"# ALLARME SUPERVISORE ({ts})\n\n")
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0815_IDENTIFICAZIONE_SESSIONI.md
+  45: | Working tree | 30+ file modificati (AGENTS.md, AI_BRIDGE_EA.mq4, cycle_agent.py, forecast_agent.py, kronos_agent.py, market_anomaly_agent.py, news_agent.py, news_sentiment.py, or
+  54: | Working tree | 7 file modificati (APERTURA_CHAT.md, kronos_agent.py, nzt_agent.py, orchestrator.py, start_all.sh, supervisor_agent.py, trigger_engine.py) + file non tracciati (AU
+  95: | 2 | `supervisor` | 30 Nov 14:32:43 | `supervisor_agent.py` | `/home/carlo/Progetti/AI_Trading/` | python3 supervisor_agent.py | 3107 | Attivo | `audit_status.json` (16:20) |
+  96: | 3 | `news_agent` | 30 Nov 14:32:43 | `news_agent.py` | `/home/carlo/Progetti/AI_Trading/` | python3 news_agent.py | 3110 | Attivo | `news_context.txt` (16:15) |
+  104: | 11 | `technical_agent` | 30 Nov 14:32:43 | `technical_agent.py` | `/home/carlo/Progetti/AI_Trading/` | python3 technical_agent.py | 3162 | Attivo | `technical_context.txt` (16:19
+  115: | 3104 | 3099 | 14:32:43 | `bash -c ... supervisor_agent.py` |
+  116: | 3107 | 3104 | 14:32:43 | `/home/carlo/AI_Trading_Agents/venv/bin/python3 supervisor_agent.py` |
+  117: | 3108 | 3099 | 14:32:43 | `bash -c ... news_agent.py` |
+
+/home/carlo/Progetti/AI_Trading_candidate/CONTESTO.md
+  86: - technical_agent legge per OBV.
+  127: - news_agent.py v2 (O10): Investing.com RSS, sentiment, news_context.txt ogni 10 min.
+  130: - technical_agent.py (P042): EMA, RSI, ADX, OBV (OBV da volume_data.json). Peso 0.
+  142: - In sintesi: supervisor falso positivo (P001), agenti muti (P004), loop sell
+  148: - orchestrator.py.pre_*, volume_agent.py.pre_p048, technical_agent.py.pre_obv
+  227: - P042: technical_agent. FATTO 2026-10-22.
+
+/home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0833_CONFRONTO_ARCHITETTURALE.md
+  39: | 1 | ai_workforce (orchestrator) | orchestrator.py | tmux (start_all.sh riga 6) | loop 300s | risk_manager, yfinance, requests | MT4 Files (account, orders, volume, ea_params, max
+  40: | 2 | supervisor | supervisor_agent.py | tmux | loop 300s | tmux, subprocess | audit_status.json, restart_log.json, docs/ALERT.md, config/risk_budget.json, MT4 account.json/orders.
+  41: | 3 | news_agent | news_agent.py | tmux | 600s | requests, bs4 | RSS investing.com | news_context.txt | RSS Investing.com | orchestrator |
+  44: | 6 | volume_agent | volume_agent.py | tmux | 60s | — | MT4 volume_data.json | volume_context.txt, volume_history.json | — | trigger_engine, orchestrator, technical_agent |
+  52: | 14 | technical_agent | technical_agent.py | tmux | 900s | yfinance, pandas, numpy | MT4 volume_data.json, yfinance | technical_context.txt | — | orchestrator, trigger_engine |
+  56: Componenti aggiuntivi non in start_all.sh (cron/systemd/manuali): `report_agent` (cron sab 08:00), `forecast_agent` (cron */15 min), `social_scout` (cron */30 min), `controllo_remo
+  63: | 2 | ai_workforce (orchestrator) | orchestrator.py | tmux | loop 300s | risk_manager, command_queue, yfinance, requests | MT4 Files, technical_context, news_context, social_contex
+  64: | 3 | supervisor | supervisor_agent.py | tmux | loop 300s | tmux, subprocess | audit_status.json, restart_log.json, docs/ALERT.md, config/risk_budget.json, MT4 account.json/orders.
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0730_FASE1_INVENTARIO.md
+  13: **Funzione prevista**: legge i 5 segnali di contesto, calcola un punteggio composito, decide BUY/SELL/HOLD, applica filtri (trend, RSI, candela, trigger fresco), calcola volume/SL/
+  17: **Comunica con**: risk_manager (import diretto), EA MT4 (file comando/risposta), tutti i file di contesto.
+  23: ## 2. SUPERVISORE (watchdog e blocco finanziario)
+  25: **File responsabile**: `supervisor_agent.py` (298 righe)
+  31: **Componenti monitorati (SCRIPTS, 15 voci)**: ai_workforce (orchestrator), trigger_engine, supervisor, news_agent, social_agent, cycle_agent, volume_agent, experience_agent, kronos
+  32: **Critici (CRITICAL)**: ai_workforce, trigger_engine, news_agent, social_agent, cycle_agent.
+  33: **Nota**: `scouting_agent` (lanciato da `start_all.sh`) NON è nel dizionario SCRIPTS del supervisor → non monitorato.
+  34: **Percorso venv**: `PY = /home/carlo/AI_Trading_Agents/venv/bin/python3` (riga 31). Se venv assente/rotto, gli agenti non partono e il supervisor non li può riavviare.
+
+/home/carlo/Progetti/AI_Trading_candidate/AUDIT_0734_VERIFICA_FINALE_CR1.md
+  14: - **Scrive:** `news_agent.py` → `save_context()` r.9 (cost), r.79/92 (open).
+  55: - **Nota:** `risk_budget.json` è richiesto da `risk_manager.py` r.6 (B2), `supervisor_agent.py` r.19 (B2), `nzt_agent.py` r.6 (B3), `kronos_agent.py` r.6 (B3). In B3 è già presente
+  60: ## 3. START_ALL E SUPERVISOR — VERIFICA
+  64: - **Componenti avviati:** trigger_engine, orchestrator (ai_workforce), supervisor, news_agent, social_agent, cycle_agent, volume_agent, experience_agent, kronos_agent, nzt_agent, m
+  67: ### supervisor_agent.py
+  69: - **Componenti avviati/gestiti:** SCRIPTS dict r.38-54 (15 agenti); CRITICAL r.57 = ai_workforce, trigger_engine, news_agent, social_agent, cycle_agent.
+  71: - **Impatto:** se supervisor resta B2 mentre gli agenti vanno B3, `agent_alive()` (ps) funziona comunque (controllo processi), ma audit/status e riavvii restano su B2; `generate_di
+  90: 1. **Backup** (md5) di: orchestrator.py, news_agent.py, cycle_agent.py, reflection_agent.py, technical_agent.py, volume_agent.py, social_agent.py, event_risk.py, start_all.sh, supe
+
+/home/carlo/Progetti/AI_Trading_candidate/news_agent.py
+  2: """news_agent.py v2 - Legge Investing.com RSS, filtra macro, sentiment.
+  108: print(f"Errore news_agent: {e}", flush=True)
+
+/home/carlo/Progetti/AI_Trading_candidate/AGENTS.md
+  30: - Riavvio supervisore: `tmux kill-session -t supervisor; tmux new-session ...`
+  43: - Non modificare orchestrator.py o supervisor_agent.py senza backup e test.
+  51: Se il supervisore ha bloccato l'orchestratore, non riavviarlo senza analisi.
+
+/home/carlo/Progetti/AI_Trading_candidate/</rfl:parameter>home/carlo/Progetti/AI_Trading_candidate/RAPPORTO_0813_VALIDAZIONE_INTEGRATA.md
+  13: - test_0812b_supervisor.py: 8/8 PASS.
+  19: - Integrazione orchestrator/orders_manager/command_queue/supervisor: funzionante in simulazione.
+  31: 6. Supervisor: validazione formale; semantica migliorata in 08.12-B.
+  44: Backup disponibili: `.pre_0812b` per orchestrator, orders_manager, AI_BRIDGE_EA, supervisor. Stato candidata: test 103/103 PASS. Candidata NON PROMOSSA.
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/SESSION_STATE.md
+  15: - agent_registry: PASS
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/AGENT_OPERATING_MODEL.md
+  13: Supervisor coordinates work.
+  29: ### SUPERVISOR
+  43: Supervisor must never assume an agent completed a check merely because agent reports PASS.
+  213: 8. supervisor validates checklist completeness.
+  221: Supervisor creates agents according to task graph.
+  247: Supervisor classifies failure:
+  304: - docs/research/AGENT_REGISTRY.json
+  329: Supervisor decides HOW.
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/PENDENZE.md
+  20: ### [P001] Supervisor falso positivo su news_agent (e altri) [CHIUSA 2026-10-24]
+  23: - Contesto: supervisor_agent.py controllava solo esistenza sessione tmux.
+  24: - Azione: RISOLTA. supervisor_agent.py v3-bis (md5 a074dba2...): check con
+  27: False, zero duplicate session. Backup: supervisor_agent.py.pre_p001_v2.
+  161: sostituito da orchestrator.py + *_agent.py + supervisor_agent.py.
+  243: - audit_agent → utile ma duplica supervisor.
+  341: ### [P068] supervisor matcha python3 -c "script.py"
+  352: - Contesto: il supervisor v3 (pgrep, poi scartato) ha scritto 4 record
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/DEVELOPMENT_RULES.md
+  27: Supervisor dynamically creates the workforce required by current task.
+  53: ### Owner / Supervisor / Agent model
+  60: SUPERVISOR:
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/MAPPA_PROGETTO.md
+  29: - **news_agent.py** (3946 byte) — ATTIVO. Scrive news_context.txt (10 min).
+  44: ### 1.4 Supervisor e altri
+  45: - **supervisor_agent.py** (5421 byte) — ATTIVO. Watchdog.
+  56: | news_context.txt | news_agent | orchestrator | 10 min | ATTIVO |
+  103: | supervisor | supervisor_agent.py | ATTIVO |
+  104: | news_agent | news_agent.py | ATTIVO |
+  143: risk_manager, run_backtest_*, sentinel, skill_researcher,
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/STATO_SISTEMA.md
+  10: news_agent: 1 windows (created Thu Oct 15 20:43:52 2026)
+  15: supervisor: 1 windows (created Wed Oct 14 21:58:49 2026)
+  188: - 10 November 2026 - d995a65: Fix: technical_agent scrive EMA9/EMA21 (allineamento trigger_engine)
+  204: - 10 November 2026 - 5094ee5: Feature: social_scout con Agent-Reach (Reddit sentiment)
+  205: - 10 November 2026 - 6ca0f26: Docs: social_scout adottato (Reddit sentiment integrato)
+  229: - supervisor venv rotto (percorso venv non corretto o mancante)
+  237: - correggere supervisor verificando percorso venv e riavviando servizi
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/AUTONOMOUS_AGENT_MISSION.md
+  69: AGENT → TASK QUEUE → EXECUTOR → TESTER → REVIEWER → COMMITTER → REPORTER → SUPERVISOR.
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/RICERCA_ESITI.md
+  47: - **Verdetto**: **ADOTTATO** per `social_scout.py`. Integrato nel sistema come segnale aggiuntivo.
+  49: ## 2026-11-10: social_scout.py (Agent-Reach integrato)
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/HANDOFF_PROMPT.md
+  223: Supervisor dynamically creates the workforce required by current task.
+  249: ### Owner / Supervisor / Agent model
+  256: SUPERVISOR:
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/VIBE_TRADING_SKILLS.md
+  147: 1. Leggere codice di `sentiment-analysis` → confrontare con `news_agent`/`social_agent`.
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/ORGANIGRAMMA.md
+  57: | news_agent | news_agent.py | news_context.txt | +0.3/0/-0.3 |
+  73: ### 2.4 Supervisor
+  75: - **File**: supervisor_agent.py (5421 byte, ott 14 21:37)
+  76: - **Sessione tmux**: supervisor
+  109: | news_context.txt | news_agent | orchestrator | 10 min |
+  139: ai_workforce, supervisor, news_agent, social_agent, cycle_agent,
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tests_DEPRECATED/test_orchestrator.py
+  30: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/web_app_backup.py
+  11: "news_agent": {"name": "Agente Notizie", "task": "Analizza notizie macro (guerre, crisi, tassi)."},
+  28: "news_agent": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 news_agent.py",
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/fusion_engine.py
+  1: from risk_manager import risk_manager
+  39: risk_ok, base_lot = risk_manager(equity)
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/orchestrator_simple.py
+  5: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/orchestrator_backup.py
+  8: from tools.risk_manager import RiskManager
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/risk_manager.py
+  116: def risk_manager(current_equity):
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/web_app_min.py
+  7: AGENTS = ["ai_workforce", "dashboard", "sentinel", "news_agent", "social_agent", "cycle_agent", "experience_agent", "strategy_tester_agent", "github_researcher", "skill_researcher"
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/py_files_DEPRECATED/audit_agent.py
+  15: "ai_workforce", "dashboard", "sentinel", "news_agent", "social_agent",
+  18: "sync_agent", "supervisor", "tool_updater", "yt_digest"
+  21: CRITICAL_AGENTS = ["ai_workforce", "news_agent", "social_agent", "cycle_agent"]
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/md_files_DEPRECATED/OBIETTIVI_PROGETTO.md
+  14: - **Supervisor** attivo – riavvia agenti caduti
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/md_files_DEPRECATED/MANUALE_PROGETTO.md
+  45: | `news_agent` | Agente Notizie | Analizza notizie macro (guerre, crisi, tassi). |
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/workforce_scheduler.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  78: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/task_dispatcher.py
+  13: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  53: "SUPERVISOR_GATE",
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/agent_pipeline.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/agent_supervisor.py
+  15: REGISTRY = ROOT / "docs" / "research" / "AGENT_REGISTRY.json"
+  41: tempfile.mkdtemp(prefix="ai_bridge_supervisor_")
+  110: print("AI_BRIDGE V3 — SUPERVISOR")
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/meeting_state.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/agent_sandbox.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  13: SUPERVISOR = ROOT / "tools/agent_supervisor.py"
+  55: ok_supervisor, _ = run(SUPERVISOR)
+  56: print(f"SUPERVISOR: {'PASS' if ok_supervisor else 'FAIL'}")
+  58: if not ok_supervisor:
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/stato_sistema.py
+  130: new_lines.append('- supervisor venv rotto (percorso venv non corretto o mancante)\n')
+  136: new_lines.append('- correggere supervisor verificando percorso venv e riavviando servizi\n')
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/candidate_discovery.py
+  14: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/project_state.py
+  11: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  63: - agent_registry: {registry_status}
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/workforce_daemon.py
+  17: [sys.executable, "tools/workforce_supervisor.py"],
+  41: print(f"DAEMON: SUPERVISOR_ERROR:{result.returncode}")
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/candidate_assignment.py
+  10: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  79: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/workforce_supervisor.py
+  20: class WorkforceSupervisor:
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/tools_DEPRECATED/workforce_orchestrator.py
+  12: REGISTRY = ROOT / "docs/research/AGENT_REGISTRY.json"
+  158: print("SUPERVISOR: INTERNAL")
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/backups_DEPRECATED/20260904/web_app.py
+  11: "news_agent": {"name": "Agente Notizie", "task": "Analizza notizie macro (guerre, crisi, tassi)."},
+  22: "supervisor": {"name": "Supervisor", "task": "Riavvia automaticamente gli agenti critici se si fermano."},
+  31: "news_agent": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 news_agent.py",
+  42: "supervisor": "cd /home/carlo/Progetti/AI_Trading && source ~/AI_Trading_Agents/venv/bin/activate && python3 supervisor_agent.py",
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/sandbox_DEPRECATED/agent_lab/baseline/fusion_engine.py
+  1: from risk_manager import risk_manager
+  39: risk_ok, base_lot = risk_manager(equity)
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/archive/2026-10/sandbox_DEPRECATED/agent_lab/baseline/risk_manager.py
+  116: def risk_manager(current_equity):
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/workforce/state.json
+  22: "governance": "DETERMINISTIC_SUPERVISOR",
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/workforce/ARCHITECTURE_IMPLEMENTATION.md
+  8: - Governance: deterministic supervisor/state machine.
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/research/AGENT_ROLES.md
+  3: ## Supervisor
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/research/AGENT_WORKFORCE_BENCHMARK.md
+  169: 1. **Liza** — highest fit: enforced supervisor/state machine + doer/reviewer + worktrees
+
+/home/carlo/Progetti/AI_Trading_candidate/docs/research/AGENT_CONTRACTS.json
+  123: "role": "SUPERVISOR",
+
+/home/carlo/Progetti/AI_Trading_candidate/test_simulato/test_ciclo_operativo.py
+  27: "trigger_engine", "ai_workforce", "supervisor", "news_agent", "social_agent",
+  30: "technical_agent", "scouting_agent", "scout_github", "scout_hf", "scout_arxiv",
+  32: "social_scout", "event_risk", "news_sentiment"
+  35: ESSENZIALI = ["ai_workforce", "supervisor"]
+  249: if sessione_attiva("news_agent"):
+  250: subprocess.run(["tmux", "kill-session", "-t", "news_agent"], capture_output=True)
+  251: # Verifica che news_agent non sia più attivo
+  252: if sessione_attiva("news_agent"):
+
+/home/carlo/Progetti/AI_Trading_candidate/replay/replay_supervisor.py
+  2: """replay_supervisor.py - Integrazione Supervisor nel replay storico.
+  3: Riusa le funzioni REALI di supervisor_agent (agent_status, check_financial_limits,
+  14: import supervisor_agent  # noqa: E402
+  18: """Esegue un ciclo di controllo supervisor (no restart). Ritorna dict esito."""
+  19: supervisor_agent.datetime = clock.fake_datetime()
+  21: status = supervisor_agent.agent_status()
+  24: fin_ok, fin_reason = supervisor_agent.check_financial_limits()
+  26: supervisor_agent.write_audit(status, fin_ok, fin_reason)
+
+/home/carlo/Progetti/AI_Trading_candidate/replay/replay_driver.py
+  34: from replay_supervisor import run_check as supervisor_check  # noqa: E402
+  104: supervisor_checks = []
+  164: # Supervisor ogni 20 candele (300s virtuali)
+  166: supervisor_checks.append(supervisor_check(clock, jail, replay_dir))
+  261: # supervisor checks
+  262: sup_path = os.path.join(replay_dir, "replay_supervisor.jsonl")
+  264: for s in supervisor_checks:
+  266: summary["supervisor_checks"] = len(supervisor_checks)
+
+/home/carlo/Progetti/AI_Trading_candidate/controllo_ciclo/stato.json
+  11: "supervisor": {
+  19: "news_agent": {
+  63: "technical_agent": {
+  99: "social_scout": {
+
+RIGHE TROVATE: 879
+carlo@carlo-300E4A-300E5A-300E7A-3430EA-3530EA:~$ 
+
+
