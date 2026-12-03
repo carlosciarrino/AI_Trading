@@ -1,4 +1,4 @@
-# SCOUT ARXIV (aggiornato 2026-12-03T07:20:02.461699)
+# SCOUT ARXIV (aggiornato 2026-12-03T17:12:19.827760)
 
 ### A Unified Framework for Open-Set Bengali Handwriting Analysis: Writer Verification, Retrieval, Clustering, and Sequential Multi-Writer Segmentation
 - **Link**: http://arxiv.org/abs/2612.04190v1
