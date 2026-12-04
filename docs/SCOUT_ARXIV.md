@@ -1,42 +1,42 @@
-# SCOUT ARXIV (aggiornato 2026-12-03T17:12:19.827760)
+# SCOUT ARXIV (aggiornato 2026-12-04T07:20:01.761505)
 
-### A Unified Framework for Open-Set Bengali Handwriting Analysis: Writer Verification, Retrieval, Clustering, and Sequential Multi-Writer Segmentation
-- **Link**: http://arxiv.org/abs/2612.04190v1
-- **Abstract**: Automated handwriting analysis has various uses in forensic and archival processing. However, most frameworks are restricted to closed-set conditions and isolated character or word-level identificatio...
+### Rescaling shapes the geometry and dynamics of learning in ReLU networks
+- **Link**: http://arxiv.org/abs/2612.06200v1
+- **Abstract**: The rescaling symmetry of neural networks with homogeneous activations partitions the parameter space into orbits of observationally equivalent configurations. Gradient flow then confines every trajec...
 
-### Nonlinear Data Assimilation with Small Ensembles via a Non-Bayesian Variational Objective
-- **Link**: http://arxiv.org/abs/2612.04120v1
-- **Abstract**: Sequential data assimilation estimates evolving dynamical states by combining model forecasts with partial, noisy observations. In ensemble-based methods, standard Bayesian filtering can be cast as mi...
+### Preference-guided Pareto enhancement for complementary low-light object detection
+- **Link**: http://arxiv.org/abs/2612.06155v1
+- **Abstract**: Low-light image enhancement usually produces single enhanced images, although different enhancement trade-offs may preserve complementary object information. We propose a detector-aware multiobjective...
 
-### Multi-Task Post-Training of Small Language Models for Industrial Job-Person Matching: From SFT Cold-Start to Reinforcement Learning
-- **Link**: http://arxiv.org/abs/2612.04106v1
-- **Abstract**: Job-person matching is a core component of recruitment platforms. Large language models (LLMs) judge semantics better, yet deploying them here is difficult: online pipelines bound latency and concurre...
+### A Pareto Front of Control Targets for the Learning Dynamics of Recurrent Neural Networks
+- **Link**: http://arxiv.org/abs/2612.06026v1
+- **Abstract**: Controlling the learning dynamics of recurrent neural networks requires knowing which dynamical regimes to target and how to preserve them while the task is learned. We develop a theoretical framework...
 
-### Low-Variance Importance Sampling for Discretely Observed Stochastic Differential Equations
-- **Link**: http://arxiv.org/abs/2612.04057v1
-- **Abstract**: We study how to train neural approximators of Doob's $h$-transform as proposals for importance sampling in continuous-discrete state-space models (CD-SSMs). Several idealized variational training obje...
+### The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets
+- **Link**: http://arxiv.org/abs/2612.05866v1
+- **Abstract**: Institutional traders increasingly deploy foundation large language models (LLMs) to parse real-time news and execute low-latency algorithmic strategies, yet shared model architectures risk synchroniz...
 
-### Not Intruders, but Over-Amplified Directions: Rethinking Forgetting in LoRA and Full Fine-Tuning
-- **Link**: http://arxiv.org/abs/2612.03595v1
-- **Abstract**: Fine-tuning pretrained language models can degrade capabilities acquired during pretraining under both full fine-tuning and LoRA, commonly known as forgetting. Recent work mitigates LoRA-induced forge...
+### Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression
+- **Link**: http://arxiv.org/abs/2612.05653v1
+- **Abstract**: Ordinal regression is a supervised machine learning technique aimed at predicting the value of a discrete dependent variable with an ordered set of possible outcomes. It is often hindered by a trade-o...
 
-### Critical Sequence Length: A Note on How Document Structure Bounds Gradient-Noise Reduction
-- **Link**: http://arxiv.org/abs/2612.03183v1
-- **Abstract**: LLM pre-training commonly treats every token in a training sequence as an independent sample of the gradient. Under this assumption, gradient noise scales as 1/(BS) for batch size B and sequence lengt...
+### Similar yet Better Apart: Learning Routable and Specialized CLIP Experts for General Continual Learning
+- **Link**: http://arxiv.org/abs/2612.05488v1
+- **Abstract**: Pretrained vision-language models have shown strong continual adaptation under well-defined task sessions, yet real-world data often arrive as evolving online streams. In general continual learning, b...
 
-### A Matched Filter Representation for Environment-Aware MIMO Channel Estimation
-- **Link**: http://arxiv.org/abs/2612.03108v1
-- **Abstract**: Adaptive MIMO channel estimation can leverage environment-specific expert models, but deploying them requires accurately selecting the correct expert from noisy pilot observations. Existing neural exp...
+### UnitFL: Low-Latency Heterogeneous Federated Learning across the Edge-Cloud Continuum
+- **Link**: http://arxiv.org/abs/2612.05426v1
+- **Abstract**: Federated Learning across the computing continuum faces severe challenges from device heterogeneity, data non-IIDness, and uneven global parameter training, which often lead to client drift, high orch...
 
-### ECR-LoRA: Evolving Core LoRA and Complementary Residual LoRAs for Class-Incremental Learning
-- **Link**: http://arxiv.org/abs/2612.02986v1
-- **Abstract**: Rehearsal-free parameter-efficient continual learning (PECL) enables frozen pretrained Vision Transformers (ViTs) to adapt to sequentially arriving tasks using lightweight adaptation modules, such as ...
+### Improving Randomized Smoothing Certificates Through Guiding Diffusion-based Denoisers
+- **Link**: http://arxiv.org/abs/2612.05402v1
+- **Abstract**: This paper tackles the problem of improving certified robustness to adversarial examples in image classification. We focus on randomized smoothing, a scalable certification framework that provides pro...
 
-### Statistical priors and dynamical constraints in the backward reconstruction of decaying turbulence
-- **Link**: http://arxiv.org/abs/2612.02890v1
-- **Abstract**: Reconstructing an earlier state of a turbulent flow from a later observation is ill-posed: viscosity erases the small scales of the past, and the nonlinear dynamics amplify errors at the energetic sca...
+### Amortized Mesh Adaptation on Surfaces using Graph Neural Diffusion
+- **Link**: http://arxiv.org/abs/2612.05316v1
+- **Abstract**: Many important challenges in modern scientific computing involve simulations on surfaces, including atmospheric fluid dynamics on a sphere in weather forecasting and membrane simulations in computatio...
 
-### Options Flow in Spot Crypto ETFs Does Not Predict the Weekend: A Pre-Specified Null, a Contrarian Lead, and a Frozen Forward Test
-- **Link**: http://arxiv.org/abs/2612.02319v1
-- **Abstract**: Spot bitcoin and ether ETFs trade options during US market hours, while the coins they hold trade all weekend. Does Friday's options flow in these ETFs predict the weekend crypto move? We test this wi...
+### Symbolic Knowledge Distillation for Auditable Credit Scoring at GXS Bank
+- **Link**: http://arxiv.org/abs/2612.05081v1
+- **Abstract**: Financial institutions face a trade-off between predictive performance and transparency in credit scoring. Black-box models can learn complex patterns from diverse underwriting data, but banks also ne...
 
