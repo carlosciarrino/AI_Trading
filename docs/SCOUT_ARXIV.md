@@ -1,4 +1,4 @@
-# SCOUT ARXIV (aggiornato 2026-12-04T07:20:01.761505)
+# SCOUT ARXIV (aggiornato 2026-12-05T09:44:57.531141)
 
 ### Rescaling shapes the geometry and dynamics of learning in ReLU networks
 - **Link**: http://arxiv.org/abs/2612.06200v1

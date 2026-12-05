@@ -1,12 +1,12 @@
-# NOVITA' ESTERNE (aggiornato 2026-12-04T06:00:07.483016)
+# NOVITA' ESTERNE (aggiornato 2026-12-05T09:45:02.769375)
 
 ## GitHub (Python, ultimi 60gg, >30 stelle)
 
-- **Gathin23/cleanyourtv** (⭐ 62846) — Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home. (https://github.com/Gathin23/cleanyourtv)
-- **NandhaKishorM/laya** (⭐ 36169) — Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with  (https://github.com/NandhaKishorM/laya)
-- **deepseek-ai/DeepInfer** (⭐ 27729) — DeepInfer: High-performance, large-scale inference framework for DeepSeek models (https://github.com/deepseek-ai/DeepInfer)
-- **google-research/harness2** (⭐ 26886) —  (https://github.com/google-research/harness2)
-- **browser-use/jev-ultrafast** (⭐ 24850) — Fastest and cheapest web agent (https://github.com/browser-use/jev-ultrafast)
+- **Gathin23/cleanyourtv** (⭐ 63227) — Debloat any Android or Google TV over Wi-Fi and get an Apple TV-style home. (https://github.com/Gathin23/cleanyourtv)
+- **NandhaKishorM/laya** (⭐ 36193) — Non-autoregressive System 1 decision engine. Typed choice, score and yes/no decisions over any text in a single forward pass, in 100+ languages, with  (https://github.com/NandhaKishorM/laya)
+- **deepseek-ai/DeepInfer** (⭐ 27797) — DeepInfer: High-performance, large-scale inference framework for DeepSeek models (https://github.com/deepseek-ai/DeepInfer)
+- **google-research/harness2** (⭐ 27110) —  (https://github.com/google-research/harness2)
+- **google/elephant-goldfish-model** (⭐ 25152) — Open-source plugin for designing and reviewing software with agents (https://github.com/google/elephant-goldfish-model)
 
 ## HuggingFace (trending)
 
