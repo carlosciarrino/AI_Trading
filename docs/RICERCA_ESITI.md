@@ -102,3 +102,96 @@ e dal test controllato su parametri (sweep depth, bias, TP, sessione).
 - **Lotto fisso 0,01** (Quarter Kelly su conto 500 €). 0,10 è fuori discussione (10% di rischio per trade, insostenibile con 12 perdite consecutive possibili).
 - **Nessun indicatore** (solo struttura di prezzo e ATR, che è volatilità, non direzione).
 - **Solo SELL/BUY in base a EMA50 H1**, ma EMA50 è l'unico indicatore rimasto (validato dalla ricerca e dai test).
+
+## 2026-12-05: Elephant-Goldfish Model (EGM) — google/elephant-goldfish-model
+
+### 1. INDIVIDUAZIONE
+- **Nome**: Elephant-Goldfish Model (EGM)
+- **Repository**: https://github.com/google/elephant-goldfish-model
+- **Sito**: https://egm.dev/
+- **Licenza**: Apache 2.0
+- **Versione valutata**: 0.2.0 (pubblicata 4 dicembre 2026)
+- **Fonte scoperta**: GitHub trending (NOVITA_ESTERNE.md 2026-12-05)
+
+### 2. DESCRIZIONE
+Sistema open-source che organizza la collaborazione tra agenti AI per progettazione, documentazione, sviluppo e revisione del software.
+
+**Principio fondamentale:**
+- **ELEPHANT**: conserva il contesto del progetto, elabora le specifiche e organizza il lavoro.
+- **GOLDFISH**: esamina documenti e codice con un contesto indipendente, cercando omissioni, errori e presupposti non verificati.
+- **DIREZIONE**: decide e approva le scelte importanti.
+
+### 3. VANTAGGI (Soluzioni positive)
+**A. Revisione indipendente** — Permette di separare chi realizza un lavoro da chi lo esamina.
+**B. Documentazione coerente** — Bootstrap aiuta a creare documentazione del codice. Drift Report confronta documentazione e implementazione per individuare divergenze.
+**C. Lavoro rapido** — EGM-Lite è destinato a modifiche contenute, correzioni e interventi rapidi.
+**D. Organizzazione delle specifiche** — Brainstorm e Draft aiutano a trasformare idee e requisiti in specifiche operative.
+**E. Revisione e correzione** — Review, Review Loop e Resolve organizzano la valutazione indipendente e la gestione delle correzioni.
+**F. Nessun costo di licenza** — Progetto distribuito con licenza Apache 2.0. Rimangono eventuali limiti e costi dei modelli AI utilizzati.
+
+### 4. LIMITI E ASPETTI NEGATIVI (Soluzioni negative/esclusioni)
+- EGM **non è un modello AI**.
+- Non sostituisce Kilo.
+- Non sostituisce Open WebUI.
+- Non sostituisce FreeLLMAPI.
+- Non fornisce autonomamente memoria persistente o un servizio di inferenza.
+- Kilo non compare tra gli ambienti ufficialmente elencati come supportati.
+- Le revisioni Goldfish richiedono subagenti con contesto realmente indipendente.
+- Le revisioni **non sostituiscono test tecnici e verifiche del risultato**.
+- I flussi complessi possono richiedere molte chiamate ai modelli, tempo e risorse.
+- La versione 0.2.0 dichiara test automatici offline e verifiche di confezionamento, ma **non dimostra il corretto funzionamento di tutte le installazioni e dei flussi sui diversi ambienti**.
+
+### 5. TECNOLOGIE NON ANCORA ADATTE / LIMITI HARDWARE-SOFTWARE
+- **Compatibilità con Kilo**: NON VERIFICATA.
+- **Compatibilità con la nostra architettura**: DA VERIFICARE.
+- **Requisiti hardware**: NESSUNA ESIGENZA DI GPU DEDICATA DIMOSTRATA DAL PROGETTO; restano da valutare i consumi dell'ambiente ospitante.
+- **Non classificare EGM come inadatto al nostro hardware senza prove**. Il principale ostacolo attuale non è una incompatibilità hardware dimostrata, ma la mancanza di una verifica concreta dell'integrazione con Kilo.
+
+### 6. CLASSIFICAZIONE NEL NOSTRO ECOSISTEMA
+**TECNOLOGIA PROMETTENTE — DA ADATTARE E VERIFICARE**
+
+| Criterio | Valutazione |
+|---|---|
+| Utilità potenziale | ALTA |
+| Compatibilità con Kilo | NON VERIFICATA |
+| Compatibilità architettura | DA VERIFICARE |
+| Costo di licenza | GRATUITO (Apache 2.0) |
+| Costo operativo | DIPENDE DAI MODELLI E DAL NUMERO DI AGENTI |
+| Requisiti hardware | NESSUNA GPU DEDICATA RICHIESTA (da confermare) |
+| Adozione immediata | NON AUTORIZZATA |
+| Sperimentazione futura | CONSIGLIATA |
+
+### 7. POSSIBILI UTILIZZI NEI NOSTRI PROGETTI
+**BUSSOLA FINANZIARIA**
+- Revisione indipendente delle modifiche.
+- Controllo della corrispondenza tra documentazione e codice.
+- EGM-Lite per interventi grafici e correzioni.
+
+**AI TRADING**
+- Revisione indipendente delle modifiche ai componenti critici.
+- Controllo della documentazione rispetto al codice.
+- Verifica delle specifiche e delle dipendenze tra moduli.
+
+**SALA RIUNIONI**
+- Miglioramento del metodo di preparazione e revisione degli incarichi.
+- Separazione tra realizzazione e controllo indipendente.
+- Conservazione delle decisioni e delle specifiche approvate.
+
+### 8. DECISIONE E PROSSIMO PASSO
+- **Non installare EGM in questa fase**.
+- Dopo aver completato le attività prioritarie della Bussola Finanziaria, valutare un'**integrazione pilota isolata con Kilo**.
+- Partire da **EGM-Lite e Drift Report**.
+- Successivamente verificare se Kilo riesce a utilizzare subagenti indipendenti per la revisione Goldfish.
+- Adottare **soltanto le funzioni che dimostrano un vantaggio concreto in qualità, tempo e affidabilità**.
+
+### 9. FONTI
+- https://github.com/google/elephant-goldfish-model
+- https://github.com/google/elephant-goldfish-model/releases
+- https://github.com/google/elephant-goldfish-model/blob/main/docs/index.md
+- https://egm.dev/
+
+### 10. CONSEGNA
+- **Documento aggiornato**: `/home/carlo/Progetti/AI_Trading/docs/RICERCA_ESITI.md`
+- **Sezione inserita**: Nuova voce "2026-12-05: Elephant-Goldfish Model (EGM)" in coda al registro
+- **Indici aggiornati**: NOVITA_ESTERNE.md già conteneva riferimento a EGM (2026-12-05)
+- **Conferma**: Documentazione esistente mantenuta, non duplicata. Nessun nuovo registro creato.
