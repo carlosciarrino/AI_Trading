@@ -1,4 +1,4 @@
-# SCOUT ARXIV (aggiornato 2026-12-08T13:48:35.757045)
+# SCOUT ARXIV (aggiornato 2026-12-08T18:20:04.800522)
 
 ### EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders
 - **Link**: http://arxiv.org/abs/2612.11716v1
