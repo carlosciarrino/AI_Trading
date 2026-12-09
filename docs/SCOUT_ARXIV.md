@@ -1,4 +1,4 @@
-# SCOUT ARXIV (aggiornato 2026-12-09T07:20:02.115999)
+# SCOUT ARXIV (aggiornato 2026-12-09T14:51:42.211250)
 
 ### Recovery, Transfer and Forgetting with On-Policy Distillation
 - **Link**: http://arxiv.org/abs/2612.13544v1
